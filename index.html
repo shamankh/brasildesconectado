@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brasil Desconectado — Missão Reconectar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1C2C; --navy-2:#102A3F; --navy-3:#1A3A52;
+    --blue:#2D9CDB; --blue-soft:#5BB5E5;
+    --green:#3FAA5E; --green-soft:#6FCB87;
+    --cream:#F4EFE3; --paper:#FBF7EC;
+    --red:#E15554; --yellow:#F4C95D;
+    --ink:#0A1622; --muted:#6B7A88;
+    --line:rgba(255,255,255,0.08);
+    --shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Manrope',sans-serif;background:var(--navy);color:var(--cream);
+    overflow-x:hidden;min-height:100vh;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(45,156,219,0.15), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(63,170,94,0.12), transparent 50%);
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:0.7;
+  }
+  .app{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:24px}
+
+  /* HEADER */
+  header.hero{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;border:1px solid var(--line);
+    background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    border-radius:20px;backdrop-filter:blur(8px);margin-bottom:24px;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:grid;place-items:center;
+    font-family:'Bebas Neue';font-size:28px;color:white;
+    box-shadow:0 8px 20px rgba(45,156,219,0.4);
+  }
+  .brand-text h1{font-family:'Bebas Neue';font-size:22px;letter-spacing:1.5px;line-height:1}
+  .brand-text p{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+  .hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .hud-item{
+    padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.04);
+    border:1px solid var(--line);font-size:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .hud-item strong{font-family:'Bebas Neue';font-size:18px;letter-spacing:1px;color:var(--blue-soft)}
+  .hud-item.green strong{color:var(--green-soft)}
+  .hud-item.yellow strong{color:var(--yellow)}
+  .hud-help{
+    padding:8px 14px;border-radius:10px;background:rgba(244,201,93,0.1);
+    border:1px solid rgba(244,201,93,0.3);cursor:pointer;
+    font-size:12px;color:var(--yellow);font-family:'Manrope';font-weight:600;
+    letter-spacing:1px;text-transform:uppercase;transition:all .2s;
+  }
+  .hud-help:hover{background:rgba(244,201,93,0.2)}
+
+  /* SCREENS */
+  .screen{display:none;animation:fadeIn .4s ease}
+  .screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ====== INTRO ====== */
+  .intro-grid{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;
+    background:linear-gradient(135deg,rgba(11,28,44,0.6),rgba(16,42,63,0.4));
+    border:1px solid var(--line);border-radius:24px;padding:48px;
+    box-shadow:var(--shadow);
+  }
+  .intro h2{font-family:'Bebas Neue';font-size:clamp(48px,8vw,96px);line-height:0.9;letter-spacing:1px}
+  .intro h2 .green{color:var(--green-soft)}
+  .intro h2 .strike{position:relative;display:inline-block}
+  .intro h2 .strike::after{
+    content:'';position:absolute;left:-4%;right:-4%;top:50%;height:6px;
+    background:var(--red);transform:rotate(-3deg);
+  }
+  .tagline{
+    font-family:'Caveat';font-size:24px;color:var(--blue-soft);
+    margin-top:18px;display:inline-block;padding:4px 16px;
+    background:rgba(45,156,219,0.12);border-radius:30px;
+  }
+  .intro p.lead{font-size:17px;line-height:1.6;margin-top:24px;color:rgba(244,239,227,0.85);max-width:560px}
+  .intro-actions{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:16px 28px;border-radius:14px;border:none;cursor:pointer;
+    font-family:'Bebas Neue';letter-spacing:2px;font-size:16px;
+    background:linear-gradient(135deg,var(--green),var(--green-soft));
+    color:white;transition:all .2s;
+    box-shadow:0 10px 25px -10px rgba(63,170,94,0.6);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 15px 30px -10px rgba(63,170,94,0.8)}
+  .btn:active{transform:translateY(0)}
+  .btn.blue{background:linear-gradient(135deg,var(--blue),var(--blue-soft));box-shadow:0 10px 25px -10px rgba(45,156,219,0.6)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--cream);box-shadow:none}
+  .btn.small{padding:10px 18px;font-size:13px}
+  .btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+
+  /* Intro art */
+  .intro-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+  .pulse-ring{position:absolute;border:2px solid var(--blue);border-radius:50%;animation:pulse 3s ease-out infinite}
+  .pulse-ring:nth-child(1){width:60%;height:60%;animation-delay:0s}
+  .pulse-ring:nth-child(2){width:75%;height:75%;animation-delay:.6s}
+  .pulse-ring:nth-child(3){width:90%;height:90%;animation-delay:1.2s}
+  @keyframes pulse{0%{opacity:0.8;transform:scale(0.8)}100%{opacity:0;transform:scale(1.2)}}
+  .intro-art-center{
+    width:140px;height:140px;border-radius:50%;
+    background:linear-gradient(135deg,var(--navy-3),var(--navy));
+    border:2px solid var(--blue);display:grid;place-items:center;
+    font-family:'Bebas Neue';font-size:64px;color:var(--blue-soft);
+    position:relative;z-index:2;box-shadow:0 0 40px rgba(45,156,219,0.4);
+  }
+  .floating-icon{
+    position:absolute;width:48px;height:48px;border-radius:12px;
+    background:rgba(255,255,255,0.06);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:22px;
+    animation:float 4s ease-in-out infinite;
+  }
+  .floating-icon:nth-child(4){top:5%;left:10%;animation-delay:0s}
+  .floating-icon:nth-child(5){top:15%;right:5%;animation-delay:.5s}
+  .floating-icon:nth-child(6){bottom:20%;left:0%;animation-delay:1s}
+  .floating-icon:nth-child(7){bottom:5%;right:15%;animation-delay:1.5s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* ====== TUTORIAL ====== */
+  .tutorial-card{
+    max-width:760px;margin:0 auto;padding:40px;
+    background:linear-gradient(135deg,rgba(11,28,44,0.7),rgba(16,42,63,0.5));
+    border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(8px);
+    box-shadow:var(--shadow);
+  }
+  .tut-progress{
+    display:flex;gap:8px;margin-bottom:28px;
+  }
+  .tut-progress span{
+    flex:1;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;
+    transition:background .3s;
+  }
+  .tut-progress span.active{background:var(--blue)}
+  .tut-progress span.done{background:var(--green)}
+  .tut-step{display:none}
+  .tut-step.active{display:block}
+  .tut-step .tut-tag{
+    display:inline-block;font-family:'Bebas Neue';letter-spacing:3px;font-size:12px;
+    padding:4px 12px;border-radius:20px;background:rgba(45,156,219,0.15);
+    color:var(--blue-soft);margin-bottom:14px;
+  }
+  .tut-step h3{font-family:'Bebas Neue';font-size:42px;letter-spacing:1.5px;line-height:1;margin-bottom:14px}
+  .tut-step .tut-lead{font-size:16px;line-height:1.6;color:rgba(244,239,227,0.85);margin-bottom:24px}
+
+  .tut-rules{display:grid;gap:14px;margin-bottom:24px}
+  .tut-rule{
+    display:flex;gap:14px;align-items:start;padding:14px 16px;
+    background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:12px;
+  }
+  .tut-rule .num{
+    flex-shrink:0;width:36px;height:36px;border-radius:10px;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    color:white;display:grid;place-items:center;
+    font-family:'Bebas Neue';font-size:20px;
+  }
+  .tut-rule strong{display:block;font-size:14px;margin-bottom:4px;color:var(--cream)}
+  .tut-rule span{font-size:13px;color:rgba(244,239,227,0.7);line-height:1.5}
+
+  .tut-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+  .tut-metric{
+    padding:16px;border-radius:12px;background:rgba(255,255,255,0.04);
+    border:1px solid var(--line);text-align:center;
+  }
+  .tut-metric .ic{font-size:28px;margin-bottom:8px}
+  .tut-metric strong{font-family:'Bebas Neue';font-size:18px;letter-spacing:1.5px;display:block;margin-bottom:4px}
+  .tut-metric.cov strong{color:var(--blue-soft)}
+  .tut-metric.eff strong{color:var(--yellow)}
+  .tut-metric.equ strong{color:var(--green-soft)}
+  .tut-metric span{font-size:12px;color:rgba(244,239,227,0.7);line-height:1.45}
+
+  .tut-networks{display:grid;gap:10px;margin-bottom:24px}
+  .tut-net{
+    display:flex;gap:12px;align-items:center;padding:12px 14px;
+    background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:10px;
+  }
+  .tut-net .ic{font-size:24px;width:40px;text-align:center}
+  .tut-net .info{flex:1}
+  .tut-net strong{display:block;font-family:'Bebas Neue';font-size:16px;letter-spacing:1px;margin-bottom:2px}
+  .tut-net span{font-size:12px;color:rgba(244,239,227,0.65);line-height:1.4}
+
+  .tut-actions{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+
+  /* ====== GAME LAYOUT ====== */
+  .game-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+  .card{
+    background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));
+    border:1px solid var(--line);border-radius:20px;padding:24px;
+    backdrop-filter:blur(8px);
+  }
+  .card-title{
+    font-family:'Bebas Neue';font-size:14px;letter-spacing:3px;
+    color:var(--blue-soft);margin-bottom:14px;display:flex;align-items:center;gap:10px;
+  }
+  .card-title::before{content:'';width:24px;height:2px;background:var(--blue)}
+
+  /* DECADE BANNER */
+  .decade-banner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;margin-bottom:20px;border-radius:16px;
+    background:linear-gradient(90deg,var(--green),var(--green-soft));
+    color:white;box-shadow:0 15px 30px -10px rgba(63,170,94,0.4);
+    position:relative;overflow:hidden;
+  }
+  .decade-banner::before{
+    content:'';position:absolute;inset:0;
+    background-image:repeating-linear-gradient(45deg,transparent,transparent 12px,rgba(255,255,255,0.06) 12px,rgba(255,255,255,0.06) 14px);
+  }
+  .decade-banner > *{position:relative;z-index:1}
+  .decade-banner h3{font-family:'Bebas Neue';font-size:32px;letter-spacing:2px;line-height:1}
+  .decade-banner h3 small{font-size:13px;opacity:0.9;display:block;font-family:'Manrope';font-weight:600;letter-spacing:2px;margin-top:4px}
+  .decade-meta{text-align:right;font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:0.95}
+  .decade-meta strong{font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;display:block}
+
+  /* MAP */
+  .map-wrap{position:relative;margin-bottom:18px}
+  .map-svg{width:100%;height:auto;display:block;cursor:pointer;max-height:420px}
+  .region{
+    fill:rgba(255,255,255,0.06);stroke:var(--blue);stroke-width:1.5;
+    transition:all .3s cubic-bezier(.4,0,.2,1);cursor:pointer;
+  }
+  .region:hover{fill:rgba(45,156,219,0.3);stroke:var(--blue-soft)}
+  .region.completed{fill:rgba(63,170,94,0.4);stroke:var(--green-soft)}
+  .region.active{fill:rgba(45,156,219,0.5);stroke:var(--blue-soft);stroke-width:2.5}
+  .region-label{
+    fill:var(--cream);font-family:'Bebas Neue';font-size:13px;
+    pointer-events:none;text-anchor:middle;letter-spacing:1px;
+  }
+  .region-num{fill:white;font-family:'Bebas Neue';font-size:20px;pointer-events:none;text-anchor:middle}
+  .map-legend{
+    display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:11px;color:var(--muted);
+  }
+  .legend-item{display:flex;align-items:center;gap:6px}
+  .legend-dot{width:12px;height:12px;border-radius:3px}
+
+  /* SCENARIO */
+  .scenario-card{
+    background:linear-gradient(135deg,var(--paper),var(--cream));
+    color:var(--ink);padding:22px;border-radius:16px;
+    position:relative;overflow:hidden;
+    box-shadow:0 20px 40px -15px rgba(0,0,0,0.4);
+  }
+  .scenario-card::before{
+    content:'';position:absolute;top:0;left:0;width:6px;height:100%;
+    background:linear-gradient(180deg,var(--green),var(--blue));
+  }
+  .scenario-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;gap:10px}
+  .scenario-tag{
+    font-family:'Bebas Neue';letter-spacing:1.5px;font-size:11px;
+    background:var(--navy);color:var(--cream);padding:4px 10px;border-radius:6px;
+  }
+  .scenario-urgency{font-family:'Caveat';font-size:18px;color:var(--red);font-weight:bold}
+  .scenario-card h4{font-family:'Bebas Neue';font-size:20px;line-height:1.1;letter-spacing:1px;margin-bottom:8px;color:var(--navy)}
+  .scenario-card p{font-size:14px;line-height:1.55;color:#2a3b4a}
+  .scenario-meta{
+    display:flex;gap:14px;margin-top:12px;padding-top:12px;flex-wrap:wrap;
+    border-top:1px dashed rgba(11,28,44,0.2);font-size:11px;color:var(--navy-3);
+  }
+  .scenario-meta span{display:flex;align-items:center;gap:4px}
+  .scenario-hint{
+    margin-top:12px;padding:10px 12px;background:rgba(45,156,219,0.08);
+    border-left:3px solid var(--blue);border-radius:6px;
+    font-size:12px;line-height:1.5;color:var(--navy-3);font-style:italic;
+  }
+  .scenario-hint strong{font-family:'Bebas Neue';letter-spacing:1px;color:var(--navy);font-style:normal}
+
+  /* ====== PEDAGOGICAL SIDE PANEL ====== */
+  .ped-panel{
+    position:sticky;top:24px;
+    background:linear-gradient(135deg,rgba(244,201,93,0.08),rgba(244,201,93,0.02));
+    border:1px solid rgba(244,201,93,0.2);border-radius:16px;
+    padding:18px;margin-bottom:18px;
+  }
+  .ped-panel-title{
+    font-family:'Bebas Neue';font-size:13px;letter-spacing:2.5px;
+    color:var(--yellow);display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  }
+  .ped-panel p{font-size:13px;line-height:1.55;color:rgba(244,239,227,0.85);margin-bottom:10px}
+  .ped-panel p:last-child{margin-bottom:0}
+  .ped-panel strong{color:var(--yellow)}
+  .ped-panel ul{list-style:none;padding:0;margin:8px 0 0;font-size:12px}
+  .ped-panel ul li{
+    padding:6px 0 6px 18px;position:relative;line-height:1.5;
+    color:rgba(244,239,227,0.8);
+  }
+  .ped-panel ul li::before{
+    content:'→';position:absolute;left:0;color:var(--yellow);font-weight:bold;
+  }
+
+  /* BUDGET */
+  .budget-bar{
+    background:rgba(255,255,255,0.04);padding:12px 16px;border-radius:12px;
+    border:1px solid var(--line);margin-bottom:14px;
+  }
+  .budget-bar-head{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .budget-bar-head strong{font-family:'Bebas Neue';font-size:18px;color:var(--cream);letter-spacing:1px}
+  .budget-bar-head .remaining{color:var(--green-soft)}
+  .budget-bar-head .remaining.danger{color:var(--red)}
+  .budget-track{height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;position:relative}
+  .budget-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .4s cubic-bezier(.4,0,.2,1);width:0%}
+  .budget-fill.danger{background:linear-gradient(90deg,var(--red),var(--yellow))}
+
+  /* NETWORKS (sliders) */
+  .networks{display:flex;flex-direction:column;gap:10px}
+  .network{
+    background:rgba(255,255,255,0.03);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;transition:all .2s;position:relative;
+  }
+  .network:hover{background:rgba(255,255,255,0.05)}
+  .network-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+  .network-info{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+  .network-icon{
+    width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+    font-size:16px;background:rgba(255,255,255,0.06);flex-shrink:0;
+  }
+  .network-name{font-family:'Bebas Neue';font-size:15px;letter-spacing:1.5px}
+  .network-cost{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .network-value{font-family:'Bebas Neue';font-size:22px;color:var(--blue-soft);min-width:40px;text-align:right}
+  .slider-row{display:flex;align-items:center;gap:10px}
+  .slider-row input[type="range"]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:rgba(255,255,255,0.1);outline:none}
+  .slider-row input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;
+    background:var(--blue);cursor:pointer;border:2px solid var(--navy);
+    box-shadow:0 0 0 3px rgba(45,156,219,0.3);
+  }
+  .slider-row input[type="range"]::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;background:var(--blue);
+    cursor:pointer;border:2px solid var(--navy);
+  }
+  .slider-row input[type="range"]:disabled{opacity:0.4;cursor:not-allowed}
+  .network-help-btn{
+    width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,0.06);
+    border:none;color:var(--muted);cursor:pointer;font-size:12px;
+    display:grid;place-items:center;transition:all .2s;
+  }
+  .network-help-btn:hover{background:rgba(45,156,219,0.2);color:var(--blue-soft)}
+  .network.locked{opacity:0.4;pointer-events:none;position:relative}
+  .network.locked::after{
+    content:'🔒 Tecnologia ainda não disponível nesta década';
+    position:absolute;inset:0;display:grid;place-items:center;
+    background:rgba(11,28,44,0.9);border-radius:12px;
+    font-size:11px;letter-spacing:1px;color:var(--yellow);text-align:center;padding:0 10px;
+  }
+  .network-tooltip{
+    display:none;margin-top:8px;padding:10px 12px;
+    background:rgba(11,28,44,0.6);border:1px solid var(--line);border-radius:8px;
+    font-size:12px;line-height:1.5;
+  }
+  .network-tooltip.open{display:block;animation:fadeIn .25s ease}
+  .network-tooltip .ttsec{margin-bottom:6px}
+  .network-tooltip .ttsec:last-child{margin-bottom:0}
+  .network-tooltip .ttsec strong{font-family:'Bebas Neue';font-size:11px;letter-spacing:1.5px;display:block;margin-bottom:3px}
+  .network-tooltip .ttsec.good strong{color:var(--green-soft)}
+  .network-tooltip .ttsec.bad strong{color:#ff8d8c}
+  .network-tooltip .ttsec span{color:rgba(244,239,227,0.8)}
+
+  /* ====== ROUND RESULT (comparativo) ====== */
+  .result-screen{padding:8px 0}
+  .result-hero{
+    text-align:center;padding:32px 24px;border-radius:20px;margin-bottom:20px;
+    background:linear-gradient(135deg,rgba(45,156,219,0.1),rgba(63,170,94,0.1));
+    border:1px solid var(--line);
+  }
+  .result-hero h2{font-family:'Bebas Neue';font-size:48px;letter-spacing:2px;line-height:1}
+  .result-hero .sub{color:var(--muted);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:8px}
+
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+  @media (max-width:880px){.result-grid{grid-template-columns:1fr}}
+
+  /* Comparison Chart */
+  .compare-chart{padding:18px}
+  .compare-row{margin-bottom:16px}
+  .compare-row:last-child{margin-bottom:0}
+  .compare-row-head{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;
+    font-size:13px;
+  }
+  .compare-row-head .net-label{display:flex;align-items:center;gap:8px;font-weight:600}
+  .compare-row-head .net-label .ic{font-size:18px}
+  .compare-row-head .verdict-tag{
+    font-family:'Bebas Neue';letter-spacing:1px;font-size:11px;
+    padding:3px 10px;border-radius:6px;
+  }
+  .verdict-tag.ok{background:rgba(63,170,94,0.2);color:var(--green-soft)}
+  .verdict-tag.over{background:rgba(244,201,93,0.2);color:var(--yellow)}
+  .verdict-tag.under{background:rgba(225,85,84,0.2);color:#ff8d8c}
+  .verdict-tag.missing{background:rgba(225,85,84,0.3);color:#ffb3b2}
+
+  .compare-bars{position:relative}
+  .compare-bar{
+    height:22px;border-radius:6px;display:flex;align-items:center;padding-left:10px;
+    font-family:'Bebas Neue';font-size:13px;letter-spacing:1px;color:white;
+    margin-bottom:5px;transition:width .8s cubic-bezier(.4,0,.2,1);
+    min-width:30px;position:relative;
+  }
+  .compare-bar.user{background:linear-gradient(90deg,var(--blue),var(--blue-soft))}
+  .compare-bar.ideal{
+    background:repeating-linear-gradient(45deg,var(--green) 0,var(--green) 8px,var(--green-soft) 8px,var(--green-soft) 16px);
+    border:1px dashed rgba(255,255,255,0.4);
+  }
+  .compare-bar .lbl{
+    position:absolute;left:-58px;font-size:9px;color:var(--muted);
+    font-family:'Manrope';letter-spacing:1.5px;text-transform:uppercase;
+    top:50%;transform:translateY(-50%);font-weight:600;
+  }
+  .compare-bars-wrap{padding-left:60px;position:relative}
+  .compare-explain{
+    margin-top:8px;font-size:12px;line-height:1.5;color:rgba(244,239,227,0.7);
+    padding-left:60px;
+  }
+  .compare-explain strong{color:var(--cream)}
+
+  /* Score cards */
+  .scores-card{padding:18px}
+  .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .score-cell{
+    text-align:center;padding:16px 8px;border-radius:12px;
+    background:rgba(255,255,255,0.04);border:1px solid var(--line);
+  }
+  .score-cell .label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+  .score-cell .val{font-family:'Bebas Neue';font-size:38px;line-height:1;letter-spacing:1px}
+  .score-cell.cov .val{color:var(--blue-soft)}
+  .score-cell.eff .val{color:var(--yellow)}
+  .score-cell.equ .val{color:var(--green-soft)}
+  .score-cell .bar{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:8px}
+  .score-cell .bar > div{height:100%;border-radius:2px;transition:width 1s}
+  .score-cell.cov .bar > div{background:var(--blue-soft)}
+  .score-cell.eff .bar > div{background:var(--yellow)}
+  .score-cell.equ .bar > div{background:var(--green-soft)}
+
+  .narrative-box{
+    margin-top:14px;padding:16px 18px;border-radius:12px;
+    background:rgba(244,201,93,0.06);border-left:3px solid var(--yellow);
+    font-size:14px;line-height:1.6;
+  }
+  .narrative-box strong{color:var(--yellow)}
+  .narrative-box em{color:var(--blue-soft);font-style:normal}
+
+  /* FINAL */
+  .final-hero{
+    text-align:center;padding:48px 24px;
+    background:linear-gradient(135deg,rgba(45,156,219,0.15),rgba(63,170,94,0.15));
+    border-radius:24px;border:1px solid var(--line);margin-bottom:24px;
+  }
+  .final-hero h2{font-family:'Bebas Neue';font-size:clamp(48px,7vw,80px);letter-spacing:2px}
+  .final-hero .verdict{font-family:'Caveat';font-size:30px;color:var(--yellow);margin-top:12px;line-height:1.3}
+  .reflection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+  .reflection{
+    padding:18px 20px;border-radius:14px;background:rgba(255,255,255,0.04);
+    border:1px solid var(--line);
+  }
+  .reflection h5{font-family:'Bebas Neue';font-size:15px;letter-spacing:2px;color:var(--green-soft);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .reflection p{font-size:13px;line-height:1.55;color:rgba(244,239,227,0.85)}
+
+  .ranking-row{
+    display:grid;grid-template-columns:40px 1fr auto auto auto;gap:14px;
+    padding:12px 16px;background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);border-radius:12px;margin-bottom:8px;align-items:center;
+  }
+  .ranking-row.gold{background:linear-gradient(135deg,rgba(244,201,93,0.15),rgba(244,201,93,0.05));border-color:rgba(244,201,93,0.4)}
+  .ranking-row .pos{font-family:'Bebas Neue';font-size:22px;color:var(--blue-soft);text-align:center}
+  .ranking-row .name{font-weight:600;font-size:14px}
+  .ranking-row .stat{font-family:'Bebas Neue';font-size:16px;letter-spacing:1px;min-width:60px;text-align:center}
+  .ranking-row .stat small{display:block;font-size:9px;color:var(--muted);font-family:'Manrope';letter-spacing:1px}
+
+  .actions{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(11,28,44,0.85);backdrop-filter:blur(8px);
+    z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    max-width:560px;width:100%;background:var(--navy-2);border:1px solid var(--line);
+    border-radius:20px;padding:32px;text-align:center;
+  }
+  .modal h3{font-family:'Bebas Neue';font-size:32px;letter-spacing:2px;margin-bottom:12px}
+  .modal p{color:rgba(244,239,227,0.85);font-size:14px;line-height:1.6;margin-bottom:20px}
+
+  /* Briefing modal (entre rodadas) */
+  .modal.briefing{max-width:680px;text-align:left}
+  .modal.briefing h3{text-align:center}
+  .briefing-context{
+    padding:14px 16px;background:rgba(45,156,219,0.08);border-left:3px solid var(--blue);
+    border-radius:8px;margin-bottom:14px;font-size:14px;line-height:1.55;
+  }
+  .briefing-list{list-style:none;padding:0;margin:0 0 18px}
+  .briefing-list li{
+    padding:8px 0 8px 28px;position:relative;font-size:13px;line-height:1.5;
+    color:rgba(244,239,227,0.85);
+  }
+  .briefing-list li::before{
+    content:attr(data-ic);position:absolute;left:0;top:6px;font-size:16px;
+  }
+
+  @media (max-width:880px){
+    .intro-grid,.game-grid{grid-template-columns:1fr}
+    .intro-art{display:none}
+    .score-grid{grid-template-columns:1fr}
+    .hud{gap:8px}
+    .hud-item{font-size:11px;padding:6px 10px}
+    .intro-grid{padding:28px}
+    .ped-panel{position:static}
+    .tut-metrics{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="brand">
+      <div class="brand-icon">Φ</div>
+      <div class="brand-text">
+        <h1>BRASIL DESCONECTADO</h1>
+        <p>Missão Reconectar · Razões do Saber</p>
+      </div>
+    </div>
+    <div class="hud" id="hud" style="display:none">
+      <div class="hud-item">Equipe<strong id="hudTeam">—</strong></div>
+      <div class="hud-item green">Rodada<strong id="hudRound">1/3</strong></div>
+      <div class="hud-item yellow">Pontos<strong id="hudScore">0</strong></div>
+      <button class="hud-help" onclick="openTutorial(true)">? Ajuda</button>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="screen active" id="screen-intro">
+    <div class="intro-grid intro">
+      <div>
+        <h2>O BRASIL <span class="strike">PAROU</span>.<br><span class="green">RECONECTEM!</span></h2>
+        <div class="tagline">3 décadas · 5 regiões · 75 cenários possíveis</div>
+        <p class="lead">
+          Vocês são a equipe técnica de comunicações do Brasil. A cada década, uma crise diferente exige uma estratégia diferente. Distribuam o orçamento entre as redes — mas atenção: não basta cobrir muito, é preciso cobrir <strong>bem</strong> e cobrir <strong>todos</strong>.
+        </p>
+        <div class="intro-actions">
+          <button class="btn" onclick="openTutorial()">📚 COMO JOGAR</button>
+          <button class="btn blue" onclick="quickStart()">PULAR E JOGAR →</button>
+        </div>
+      </div>
+      <div class="intro-art">
+        <div class="pulse-ring"></div><div class="pulse-ring"></div><div class="pulse-ring"></div>
+        <div class="intro-art-center">📡</div>
+        <div class="floating-icon">📻</div>
+        <div class="floating-icon">📺</div>
+        <div class="floating-icon">🛰️</div>
+        <div class="floating-icon">📱</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORIAL -->
+  <section class="screen" id="screen-tutorial">
+    <div class="tutorial-card">
+      <div class="tut-progress">
+        <span class="active" data-step="1"></span>
+        <span data-step="2"></span>
+        <span data-step="3"></span>
+        <span data-step="4"></span>
+      </div>
+
+      <!-- STEP 1: O JOGO -->
+      <div class="tut-step active" data-step="1">
+        <span class="tut-tag">PASSO 1 DE 4</span>
+        <h3>QUAL É A MISSÃO?</h3>
+        <p class="tut-lead">
+          Imaginem: o Brasil precisa decidir como conectar suas 5 regiões em diferentes momentos da história. Cada equipe vai ter <strong>3 rodadas</strong> (uma por década) para mostrar que entendeu o que significa comunicar um país desigual.
+        </p>
+        <div class="tut-rules">
+          <div class="tut-rule">
+            <div class="num">1</div>
+            <div><strong>Escolham uma região no mapa</strong><span>Cada região tem geografia, população e desafios próprios. A escolha já é parte da estratégia.</span></div>
+          </div>
+          <div class="tut-rule">
+            <div class="num">2</div>
+            <div><strong>Leiam o cenário-crise</strong><span>Uma situação real do Brasil — enchente, eleição, apagão digital. Existem 5 cenários possíveis por região, sorteados a cada partida.</span></div>
+          </div>
+          <div class="tut-rule">
+            <div class="num">3</div>
+            <div><strong>Distribuam 100 pontos de orçamento</strong><span>Entre as 5 redes: rádio, TV, satélite, internet, comunicação alternativa. Cada rede tem custo diferente.</span></div>
+          </div>
+          <div class="tut-rule">
+            <div class="num">4</div>
+            <div><strong>Vejam o resultado e comparem</strong><span>O jogo mostra sua estratégia ao lado da estratégia ideal — e explica rede por rede o que funcionou e o que não.</span></div>
+          </div>
+        </div>
+        <div class="tut-actions">
+          <button class="btn ghost small" onclick="closeTutorial()">FECHAR</button>
+          <button class="btn small" onclick="tutStep(2)">PRÓXIMO →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: AS 5 REDES -->
+      <div class="tut-step" data-step="2">
+        <span class="tut-tag">PASSO 2 DE 4</span>
+        <h3>AS 5 REDES DE COMUNICAÇÃO</h3>
+        <p class="tut-lead">Cada uma tem vantagens, limitações e <strong>custo</strong>. Algumas só ficam disponíveis em décadas mais recentes.</p>
+        <div class="tut-networks">
+          <div class="tut-net">
+            <div class="ic">📻</div>
+            <div class="info"><strong>RÁDIO · Custo 1×</strong><span>Funciona sem internet, com pilha, em áreas isoladas. Não transmite imagem. <em>Disponível desde sempre.</em></span></div>
+          </div>
+          <div class="tut-net">
+            <div class="ic">📺</div>
+            <div class="info"><strong>TV · Custo 2×</strong><span>Grande alcance, combina som e imagem. Mas depende de energia elétrica e tem pouca interação. <em>Disponível desde sempre.</em></span></div>
+          </div>
+          <div class="tut-net">
+            <div class="ic">🛰️</div>
+            <div class="info"><strong>SATÉLITE · Custo 4×</strong><span>Chega em áreas remotas, florestas, oceanos. Não depende de cabos. Mas é a rede mais cara. <em>Disponível desde sempre.</em></span></div>
+          </div>
+          <div class="tut-net">
+            <div class="ic">📱</div>
+            <div class="info"><strong>INTERNET MÓVEL · Custo 3×</strong><span>Rápida, interativa, permite trocar mensagens e vídeos. Depende de infraestrutura. <em>Só disponível a partir de 1990 no Brasil.</em></span></div>
+          </div>
+          <div class="tut-net">
+            <div class="ic">✉️</div>
+            <div class="info"><strong>COMUNICAÇÃO ALTERNATIVA · Custo 1×</strong><span>Cartas, mensageiros, avisos presenciais. Não depende de tecnologia, mas é lenta. <em>Funciona em qualquer época.</em></span></div>
+          </div>
+        </div>
+        <div class="tut-actions">
+          <button class="btn ghost small" onclick="tutStep(1)">← VOLTAR</button>
+          <button class="btn small" onclick="tutStep(3)">PRÓXIMO →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: AS 3 MÉTRICAS -->
+      <div class="tut-step" data-step="3">
+        <span class="tut-tag">PASSO 3 DE 4</span>
+        <h3>COMO VOCÊS SÃO AVALIADOS</h3>
+        <p class="tut-lead">Vocês recebem nota em <strong>3 dimensões diferentes</strong>. Maximizar uma sozinha não basta.</p>
+        <div class="tut-metrics">
+          <div class="tut-metric cov">
+            <div class="ic">📡</div>
+            <strong>COBERTURA</strong>
+            <span>Quantas pessoas vocês conseguiram conectar. Mede o <em>alcance</em> da estratégia.</span>
+          </div>
+          <div class="tut-metric eff">
+            <div class="ic">💰</div>
+            <strong>EFICIÊNCIA</strong>
+            <span>Quanto vocês entregaram por real gasto. Mede o <em>uso inteligente</em> do orçamento.</span>
+          </div>
+          <div class="tut-metric equ">
+            <div class="ic">⚖️</div>
+            <strong>EQUIDADE</strong>
+            <span>Se a estratégia incluiu populações vulneráveis. Mede a <em>justiça social</em> da decisão.</span>
+          </div>
+        </div>
+        <div class="briefing-context" style="margin-top:0">
+          <strong>🎯 A pegadinha:</strong> uma estratégia que cobre muito mas só atende áreas urbanas terá <em>cobertura alta</em> mas <em>equidade baixa</em>. Isso é exatamente o que acontece no Brasil real — e o jogo vai revelar isso pra vocês.
+        </div>
+        <div class="tut-actions">
+          <button class="btn ghost small" onclick="tutStep(2)">← VOLTAR</button>
+          <button class="btn small" onclick="tutStep(4)">PRÓXIMO →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: DICAS -->
+      <div class="tut-step" data-step="4">
+        <span class="tut-tag">PASSO 4 DE 4</span>
+        <h3>DICAS DE ESTRATEGISTA</h3>
+        <p class="tut-lead">Antes de mexer nos sliders, conversem em equipe:</p>
+        <ul class="briefing-list">
+          <li data-ic="🌎"><strong>Que tipo de região é?</strong> Urbana, rural, remota? Centros densos pedem internet/TV; áreas isoladas pedem rádio/satélite.</li>
+          <li data-ic="⚡"><strong>Tem energia elétrica?</strong> Sem luz, TV e internet não funcionam. Rádio à pilha e comunicação alternativa salvam.</li>
+          <li data-ic="📅"><strong>Que década é?</strong> Nos anos 80 não havia internet comercial no Brasil. Não desperdicem orçamento.</li>
+          <li data-ic="👥"><strong>Quem é a população?</strong> Indígenas, idosos, agricultores e crianças têm acessos diferentes.</li>
+          <li data-ic="⏱️"><strong>Qual a urgência?</strong> Crises rápidas (apagão, enchente) precisam de alcance imediato. Programas de longo prazo aceitam redes mais lentas.</li>
+        </ul>
+        <div class="briefing-context">
+          <strong>💡 Lembrem:</strong> não existe estratégia "perfeita" — existem trade-offs. Quase sempre <strong>vale combinar várias redes</strong> em vez de apostar tudo em uma. Os ícones <span style="color:var(--blue-soft)">?</span> ao lado de cada rede mostram vantagens e limitações quando vocês precisarem.
+        </div>
+        <div class="tut-actions">
+          <button class="btn ghost small" onclick="tutStep(3)">← VOLTAR</button>
+          <button class="btn" onclick="finishTutorial()">ENTENDI, VAMOS LÁ! →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM NAME -->
+  <section class="screen" id="screen-team">
+    <div class="tutorial-card" style="max-width:520px">
+      <div style="text-align:center">
+        <div style="font-size:48px;margin-bottom:8px">🎯</div>
+        <h3 style="font-family:'Bebas Neue';font-size:36px;letter-spacing:2px;margin-bottom:8px">QUAL O NOME DA EQUIPE?</h3>
+        <p style="color:rgba(244,239,227,0.7);font-size:14px;margin-bottom:24px">Escolham um nome criativo — aparecerá no ranking da turma.</p>
+        <input type="text" id="teamName" placeholder="Ex: Sinal Forte" maxlength="30"
+          style="width:100%;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--line);color:var(--cream);font-family:'Manrope';font-size:15px;outline:none;margin-bottom:16px;text-align:center"
+          onkeydown="if(event.key==='Enter')startGame()">
+        <button class="btn" style="width:100%" onclick="startGame()">INICIAR MISSÃO →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="screen-game">
+    <div class="decade-banner">
+      <h3 id="decadeTitle">ANOS 80<small id="decadeSubtitle">Era analógica · Telefone fixo dominante</small></h3>
+      <div class="decade-meta">Crise nº <strong id="crisisNum">1</strong>de 3</div>
+    </div>
+
+    <div class="game-grid">
+      <!-- ESQUERDA: mapa + cenário -->
+      <div>
+        <div class="card map-wrap">
+          <div class="card-title">① ESCOLHAM UMA REGIÃO NO MAPA</div>
+          <svg class="map-svg" viewBox="0 0 500 480" id="brMap">
+            <path class="region" data-region="norte" d="M 80,60 L 260,55 L 280,180 L 240,220 L 140,210 L 90,150 Z"/>
+            <text class="region-label" x="170" y="125">NORTE</text>
+            <circle cx="170" cy="150" r="18" fill="rgba(11,28,44,0.6)" stroke="white" stroke-width="2" pointer-events="none"/>
+            <text class="region-num" x="170" y="158">3</text>
+
+            <path class="region" data-region="nordeste" d="M 260,55 L 410,80 L 420,200 L 340,260 L 280,180 Z"/>
+            <text class="region-label" x="340" y="135">NORDESTE</text>
+            <circle cx="345" cy="160" r="18" fill="rgba(11,28,44,0.6)" stroke="white" stroke-width="2" pointer-events="none"/>
+            <text class="region-num" x="345" y="168">2</text>
+
+            <path class="region" data-region="centro-oeste" d="M 140,210 L 240,220 L 280,180 L 340,260 L 310,330 L 200,330 L 150,280 Z"/>
+            <text class="region-label" x="235" y="265">CENTRO-OESTE</text>
+            <circle cx="235" cy="290" r="18" fill="rgba(11,28,44,0.6)" stroke="white" stroke-width="2" pointer-events="none"/>
+            <text class="region-num" x="235" y="298">1</text>
+
+            <path class="region" data-region="sudeste" d="M 310,330 L 340,260 L 420,200 L 430,310 L 380,380 L 320,370 Z"/>
+            <text class="region-label" x="375" y="305">SUDESTE</text>
+            <circle cx="380" cy="330" r="18" fill="rgba(11,28,44,0.6)" stroke="white" stroke-width="2" pointer-events="none"/>
+            <text class="region-num" x="380" y="338">4</text>
+
+            <path class="region" data-region="sul" d="M 200,330 L 310,330 L 320,370 L 280,430 L 200,420 L 180,370 Z"/>
+            <text class="region-label" x="250" y="380">SUL</text>
+            <circle cx="250" cy="400" r="18" fill="rgba(11,28,44,0.6)" stroke="white" stroke-width="2" pointer-events="none"/>
+            <text class="region-num" x="250" y="408">5</text>
+          </svg>
+          <div class="map-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:rgba(255,255,255,0.1)"></div>Pendente</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Selecionada</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Concluída</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:20px;margin-top:18px">
+          <div class="card-title">② LEIAM O CENÁRIO</div>
+          <div class="scenario-card" id="scenarioCard">
+            <div class="scenario-header">
+              <div class="scenario-tag" id="scenarioTag">AGUARDANDO</div>
+              <div class="scenario-urgency" id="scenarioUrgency">?</div>
+            </div>
+            <h4 id="scenarioTitle">Selecione uma região no mapa</h4>
+            <p id="scenarioText">Clique em uma região colorida acima para receber o cenário desta rodada. Cada região tem 5 cenários possíveis — vocês podem jogar várias vezes e encontrar situações diferentes.</p>
+            <div class="scenario-meta" id="scenarioMeta" style="display:none">
+              <span>👥 <span id="metaPop">—</span></span>
+              <span>🗺️ <span id="metaGeo">—</span></span>
+              <span>⏱️ <span id="metaUrg">—</span></span>
+            </div>
+            <div class="scenario-hint" id="scenarioHint" style="display:none">
+              <strong>💡 PENSEM:</strong> <span id="hintText">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIREITA: painel pedagógico + sliders -->
+      <div>
+        <div class="ped-panel" id="pedPanel">
+          <div class="ped-panel-title">💡 GUIA RÁPIDO DA DÉCADA</div>
+          <p id="pedPanelText">—</p>
+          <ul id="pedPanelTips"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">③ DISTRIBUAM 100 PONTOS</div>
+          <div class="budget-bar">
+            <div class="budget-bar-head">
+              <span>Total alocado</span>
+              <span><strong id="budgetUsed">0</strong>/<span id="budgetTotal">100</span> pts · <span class="remaining" id="budgetRemaining">100 disponíveis</span></span>
+            </div>
+            <div class="budget-track"><div class="budget-fill" id="budgetFill"></div></div>
+          </div>
+          <div class="networks" id="networks"></div>
+          <button class="btn blue" style="width:100%;margin-top:14px" id="confirmBtn" onclick="confirmRound()" disabled>
+            CONFIRMAR ESTRATÉGIA →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT (com comparativo) -->
+  <section class="screen" id="screen-result">
+    <div class="result-hero">
+      <div style="color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px">Rodada <span id="resultRound">1</span> · <span id="resultDecade">Anos 80</span></div>
+      <h2 id="resultRegion">REGIÃO</h2>
+      <div class="sub" id="resultScenarioTitle">—</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="card compare-chart">
+        <div class="card-title">📊 SUA ESTRATÉGIA vs IDEAL</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5">
+          <span style="display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:2px;vertical-align:middle"></span> Sua alocação ·
+          <span style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px;vertical-align:middle"></span> Alocação ideal (faixa)
+        </p>
+        <div id="compareList"></div>
+      </div>
+
+      <div class="card scores-card">
+        <div class="card-title">🎯 NOTAS DA RODADA</div>
+        <div class="score-grid">
+          <div class="score-cell cov">
+            <span class="label">Cobertura</span>
+            <div class="val"><span id="rCov">0</span>%</div>
+            <div class="bar"><div id="rCovBar" style="width:0%"></div></div>
+          </div>
+          <div class="score-cell eff">
+            <span class="label">Eficiência</span>
+            <div class="val"><span id="rEff">0</span>%</div>
+            <div class="bar"><div id="rEffBar" style="width:0%"></div></div>
+          </div>
+          <div class="score-cell equ">
+            <span class="label">Equidade</span>
+            <div class="val"><span id="rEqu">0</span>%</div>
+            <div class="bar"><div id="rEquBar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="narrative-box" id="narrative"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📚 EXPLICAÇÃO PEDAGÓGICA</div>
+      <div id="pedagogicalExplanation" style="font-size:14px;line-height:1.65;color:rgba(244,239,227,0.9)"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:24px">
+      <button class="btn" onclick="nextRound()" id="nextBtn">PRÓXIMA RODADA →</button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen" id="screen-final">
+    <div class="final-hero">
+      <div class="card-title" style="justify-content:center">MISSÃO CONCLUÍDA</div>
+      <h2 id="finalScore">0 PONTOS</h2>
+      <div class="verdict" id="finalVerdict">—</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 DESEMPENHO DA EQUIPE</div>
+      <div class="reflection-grid">
+        <div class="reflection"><h5>📡 Cobertura média</h5><p id="avgCov">—</p></div>
+        <div class="reflection"><h5>💰 Eficiência média</h5><p id="avgEff">—</p></div>
+        <div class="reflection"><h5>⚖️ Equidade média</h5><p id="avgEqu">—</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="card-title">🧠 REFLEXÃO CRÍTICA EM EQUIPE</div>
+      <p style="font-size:14px;line-height:1.6;margin-bottom:16px;color:rgba(244,239,227,0.85)">
+        O Brasil real tem as mesmas desigualdades que vocês enfrentaram no jogo. Conversem:
+      </p>
+      <div class="reflection-grid">
+        <div class="reflection"><h5>① O QUE SUAS ESCOLHAS REVELAM?</h5><p id="reflect1">—</p></div>
+        <div class="reflection"><h5>② POR QUE ÁREAS REMOTAS FICAM PARA TRÁS?</h5><p>Comunidades indígenas, ribeirinhas e do sertão dependem de satélite e rádio — tecnologias caras ou de pouco "prestígio" para investimento privado. Sem políticas públicas, ficam isoladas — e isso reforça desigualdades educacionais, econômicas e políticas.</p></div>
+        <div class="reflection"><h5>③ E SE FOSSE NA SUA CIDADE?</h5><p>Imaginem um apagão em Garça hoje. Qual rede vocês usariam primeiro? Quem ficaria mais isolado: idosos, escolas, pessoas com deficiência? Quem ainda usa rádio? Quem só tem dados do celular?</p></div>
+        <div class="reflection"><h5>④ CONECTAR NÃO BASTA</h5><p>Acesso digital sem educação midiática crítica pode amplificar fake news e manipulação. Quem produz a informação? Como diferenciar fato de boato? Conectar é o primeiro passo — pensar criticamente é o segundo.</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="card-title">🏆 RANKING DA TURMA <span style="font-size:11px;color:var(--muted);margin-left:auto;letter-spacing:1px;font-family:Manrope;text-transform:none">tire foto antes de fechar!</span></div>
+      <div id="rankingList"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="newTeam()">🎮 NOVA EQUIPE</button>
+      <button class="btn ghost" onclick="resetAll()">🗑️ LIMPAR RANKING</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modalContent">
+    <h3 id="modalTitle">Aviso</h3>
+    <p id="modalText">—</p>
+    <button class="btn" onclick="closeModal()">ENTENDI</button>
+  </div>
+</div>
+
+<!-- JS file inserted via separate step -->
+<script>
+/* ==========================================================
+   BRASIL DESCONECTADO v2 — versão pedagógica
+   ========================================================== */
+
+/* ---------- REDES ---------- */
+const NETWORKS = {
+  radio:    {name:'Rádio',          icon:'📻', cost:1, lockedUntil:0,
+             pros:['Funciona sem internet','Barato e acessível','Funciona com pilha','Alcança áreas isoladas'],
+             cons:['Não transmite imagens','Comunicação de um lado só']},
+  tv:       {name:'TV',             icon:'📺', cost:2, lockedUntil:0,
+             pros:['Grande alcance','Comunicação rápida','Combina imagem e som'],
+             cons:['Pouca interação','Depende de energia elétrica','Nem todos têm acesso']},
+  satelite: {name:'Satélite',       icon:'🛰️', cost:4, lockedUntil:0,
+             pros:['Funciona em áreas remotas','Cobre grandes distâncias','Não depende de cabos'],
+             cons:['Custo alto','Pode sofrer interferência climática','Depende de equipamentos específicos']},
+  internet: {name:'Internet móvel', icon:'📱', cost:3, lockedUntil:1990,
+             pros:['Rápida e interativa','Permite troca de mensagens, vídeos e áudios','Muito usada no dia a dia'],
+             cons:['Depende de sinal e infraestrutura','Não chega a todos os lugares','Pode cair facilmente']},
+  alt:      {name:'Comunicação alternativa', icon:'✉️', cost:1, lockedUntil:0,
+             pros:['Não depende de tecnologia','Funciona em qualquer lugar','Pode ser a única opção em áreas isoladas'],
+             cons:['Lenta','Alcance limitado','Pode falhar facilmente']}
+};
+
+/* ---------- DÉCADAS ---------- */
+const DECADES = [
+  {year:1980, name:'ANOS 80', subtitle:'Era analógica · TV/Rádio dominam · Sem internet comercial',
+   context:'Nos anos 80, o Brasil ainda vivia a era analógica. A internet comercial só chegaria em 1990. O telefone fixo dominava, a TV se popularizava e o rádio era o meio mais democrático — chegava em todo lugar, mesmo sem energia elétrica.',
+   tips:['Internet NÃO disponível — não desperdicem orçamento',
+         'Satélite era caro mas único jeito de chegar em áreas remotas',
+         'Rádio à pilha era essencial em zonas sem eletrificação']},
+  {year:1990, name:'ANOS 90', subtitle:'Chegada da internet (1990) e da Web (1995)',
+   context:'A internet comercial chega em 1990, a World Wide Web populariza em 1995. Mas só uma pequena parcela urbana e rica tem acesso. O resto do Brasil ainda depende de rádio, TV e satélite. É uma década de transição e ampliação das desigualdades digitais.',
+   tips:['Internet disponível, mas só 1% da população tinha acesso',
+         'Combinar tecnologias antigas e novas era essencial',
+         'Áreas rurais continuavam dependendo de rádio e satélite']},
+  {year:2025, name:'HOJE',   subtitle:'5G, redes sociais, IA · Mas 36 milhões ainda sem internet',
+   context:'O Brasil hoje tem 5G nas capitais, redes sociais por todo lado e IA chegando nas escolas. Mas 36 milhões de brasileiros ainda não têm internet — quase todos em áreas rurais, periféricas e indígenas. O rádio segue sendo crítico em emergências.',
+   tips:['Internet é central, mas não chega em todo lugar',
+         'Em emergências, rádio e satélite ainda salvam vidas',
+         'Equidade é o maior desafio: cobrir os 36 milhões excluídos']}
+];
+
+/* ---------- CENÁRIOS: 5 por região × 3 décadas = mas otimizamos por década compartilhada ----------
+   Cada cenário tem:
+   - tag, title, text, pop (população afetada), urg (urgência)
+   - urgency: URGENTE / IMPORTANTE / MÉDIO
+   - hint: dica pedagógica curta
+   - ideal: {radio:[min,max], tv:[min,max], satelite:[min,max], internet:[min,max], alt:[min,max]}
+     Valores em pontos de ALOCAÇÃO (não custo). Soma dos pontos-meio idealmente ~50-70 (espaço de manobra)
+   - explain: explicação rede a rede do porquê
+*/
+
+const SCENARIOS = {
+  norte: [
+    // ANOS 80
+    {decade:1980, tag:'CHEIA AMAZÔNICA', urgency:'URGENTE',
+     title:'Comunidades ribeirinhas isoladas pela enchente',
+     text:'Uma enchente atinge o Amazonas. Aldeias indígenas e ribeirinhos estão sem contato há dias. Estradas alagadas, energia elétrica precária. Como avisar sobre socorro, medicamentos e evacuação?',
+     pop:'~200 mil pessoas em áreas remotas', urg:'Vidas em risco — horas',
+     hint:'Sem energia elétrica e sem cabos. Que redes ainda funcionam com pilha ou sem infraestrutura terrestre?',
+     ideal:{radio:[25,40], tv:[0,10], satelite:[30,45], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio à pilha era o único meio que chegava aos ribeirinhos sem energia.',
+       tv:'TV precisa de eletricidade — pouco útil em áreas alagadas sem luz.',
+       satelite:'Satélite era ESSENCIAL: única tecnologia que não depende de cabos terrestres alagados.',
+       internet:'Internet não existia comercialmente no Brasil em 1985.',
+       alt:'Mensageiros e barcos eram complementares para chegar onde o sinal não vai.'
+     }},
+    {decade:1980, tag:'EDUCAÇÃO NA FLORESTA', urgency:'MÉDIO',
+     title:'Escolas indígenas sem material didático',
+     text:'O MEC quer levar conteúdo educacional para escolas indígenas e ribeirinhas na Amazônia. As escolas são dispersas, mal equipadas, muitas sem energia. Como apoiar professores e alunos?',
+     pop:'~50 mil alunos em comunidades isoladas', urg:'Programa de meses',
+     hint:'Conteúdo educacional pode chegar de várias formas. Algumas exigem energia, outras não.',
+     ideal:{radio:[35,50], tv:[5,15], satelite:[20,30], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio educativo era a grande aposta dos anos 80 para educação à distância.',
+       tv:'TV educativa funcionava nas escolas com energia (poucas, na época).',
+       satelite:'Satélite alcançava as escolas mais remotas, mas equipamento era caro.',
+       internet:'Não existia no Brasil em 1985.',
+       alt:'Material impresso enviado por barco era essencial e ainda é em muitas áreas.'
+     }},
+    {decade:1980, tag:'EXPEDIÇÃO CIENTÍFICA', urgency:'IMPORTANTE',
+     title:'Pesquisadores precisam reportar achados',
+     text:'Uma expedição científica adentra a floresta para mapear espécies. Precisam transmitir dados, fotos e relatórios para universidades em São Paulo e Manaus. Geografia: floresta densa, sem infraestrutura.',
+     pop:'Equipes e instituições científicas', urg:'Comunicação contínua',
+     hint:'Dados precisam viajar longas distâncias, sem infraestrutura terrestre. O que cobre vazios?',
+     ideal:{radio:[20,30], tv:[0,5], satelite:[45,60], internet:[0,0], alt:[10,20]},
+     explain:{
+       radio:'Rádios amadores eram o meio padrão de expedições para comunicação básica.',
+       tv:'Irrelevante para comunicação científica direcionada.',
+       satelite:'Imagens e dados eram transmitidos via satélite — única opção em floresta densa.',
+       internet:'Ainda não existia comercialmente.',
+       alt:'Mensageiros para material físico (amostras, mapas em papel).'
+     }},
+    {decade:1980, tag:'CAMPANHA DE SAÚDE', urgency:'IMPORTANTE',
+     title:'Vacinação contra sarampo em comunidades isoladas',
+     text:'O Ministério da Saúde lança campanha de vacinação. Precisa informar milhões de pessoas em áreas dispersas do Norte sobre datas, locais e importância. Muitos não falam português como primeira língua.',
+     pop:'~5 milhões em áreas dispersas', urg:'Janela de meses',
+     hint:'Informação que precisa chegar a muita gente, em locais isolados, em vários idiomas. Pense em alcance e linguagem oral.',
+     ideal:{radio:[40,55], tv:[10,20], satelite:[15,25], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio era o meio mais democrático — chegava em todo lugar e em línguas locais.',
+       tv:'TV alcançava centros urbanos do Norte (Manaus, Belém).',
+       satelite:'Satélite ajudava a levar o sinal de TV/rádio para retransmissoras locais.',
+       internet:'Não existia.',
+       alt:'Agentes comunitários presenciais eram (e ainda são) decisivos em terras indígenas.'
+     }},
+    // ANOS 90
+    {decade:1990, tag:'ECO-92 NA AMAZÔNIA', urgency:'IMPORTANTE',
+     title:'Cúpula do Clima exige cobertura global',
+     text:'Em 1992, o Rio sedia a Eco-92, mas o foco mundial está na Amazônia. Imprensa internacional, ONGs e comunidades indígenas precisam se comunicar. A internet começou em 1990, mas é incipiente. O que combinar?',
+     pop:'Audiência mundial + comunidades locais', urg:'Janela de semanas',
+     hint:'Imprensa internacional, comunidades locais e governos. Cada público pede um meio. A internet começa a aparecer.',
+     ideal:{radio:[15,25], tv:[25,40], satelite:[25,40], internet:[5,15], alt:[10,20]},
+     explain:{
+       radio:'Rádio internacional (ondas curtas) ainda era importante para a imprensa estrangeira.',
+       tv:'TV via satélite era o canal principal para o mundo acompanhar a Amazônia.',
+       satelite:'Satélites de comunicação garantiam transmissão ao vivo da floresta para o mundo.',
+       internet:'Internet começava a aparecer (1992), mas só nos centros — investir pouco era prudente.',
+       alt:'Lideranças indígenas presenciais davam voz autêntica que tecnologia sozinha não dava.'
+     }},
+    {decade:1990, tag:'GARIMPO ILEGAL', urgency:'URGENTE',
+     title:'Denúncia de invasão em terras Yanomami',
+     text:'Líderes indígenas precisam denunciar garimpo ilegal e violência. Querem que a notícia chegue a Brasília, ao mundo, à imprensa. Estão em área sem cobertura telefônica.',
+     pop:'~15 mil indígenas + alcance nacional/global', urg:'Vidas em risco',
+     hint:'Notícia precisa sair de área sem cobertura E chegar simultaneamente em Brasília, imprensa e ONGs internacionais.',
+     ideal:{radio:[20,30], tv:[15,25], satelite:[35,50], internet:[5,15], alt:[10,20]},
+     explain:{
+       radio:'Rádios comunitárias e amadoras eram a primeira ponte para fora da floresta.',
+       tv:'Cobertura televisiva amplificava a denúncia para o Brasil inteiro.',
+       satelite:'Telefones via satélite eram a única forma confiável de comunicação de dentro da reserva.',
+       internet:'Começava a permitir contato com ONGs internacionais, mas ainda muito incipiente.',
+       alt:'Lideranças viajando pessoalmente para Brasília tiveram peso histórico — Davi Yanomami.'
+     }},
+    {decade:1990, tag:'TV NA ESCOLA', urgency:'MÉDIO',
+     title:'Programa nacional leva TV educativa ao Norte',
+     text:'O governo lança o "TV Escola" em 1996. Quer levar aulas gravadas via satélite para escolas no Norte. Antenas, decodificadores e fitas VHS chegam aos professores. Como expandir?',
+     pop:'~2 milhões de alunos', urg:'Programa de anos',
+     hint:'Conteúdo já gravado, com imagem e som, para muitas escolas ao mesmo tempo. Como distribuir?',
+     ideal:{radio:[10,20], tv:[35,50], satelite:[25,40], internet:[0,10], alt:[10,20]},
+     explain:{
+       radio:'Rádio educativo complementava onde não tinha TV.',
+       tv:'TV Escola foi a aposta central — som e imagem chegavam a milhões.',
+       satelite:'Satélite era o canal de distribuição: levava o sinal de TV para retransmissoras.',
+       internet:'Ainda muito limitada (1995-1999) para uso pedagógico.',
+       alt:'Material impresso (apostilas) complementava as aulas em VHS.'
+     }},
+    {decade:1990, tag:'PRIVATIZAÇÃO DA TELEFONIA', urgency:'MÉDIO',
+     title:'Expansão da telefonia móvel chega ao Norte',
+     text:'Em 1998, o sistema Telebrás é privatizado. Empresas concorrem por novas regiões. O Norte, com baixa densidade populacional, é pouco atrativo. Como garantir comunicação básica?',
+     pop:'~13 milhões de pessoas', urg:'Estratégia de anos',
+     hint:'Mercado privado prefere áreas densas e ricas. Áreas remotas dependem de tecnologias que cubram vazios.',
+     ideal:{radio:[25,35], tv:[15,25], satelite:[25,40], internet:[5,15], alt:[10,20]},
+     explain:{
+       radio:'Rádio seguiu sendo o meio mais democrático em áreas que o mercado não quis cobrir.',
+       tv:'TV se ampliou nas cidades médias.',
+       satelite:'Satélite tornou-se única opção em comunidades remotas — caro, mas indispensável.',
+       internet:'Crescia, mas concentrada em capitais.',
+       alt:'Correios e mensageiros continuavam essenciais para milhares de comunidades.'
+     }},
+    // 2025
+    {decade:2025, tag:'GARIMPO YANOMAMI', urgency:'URGENTE',
+     title:'Crise humanitária em terra indígena',
+     text:'Em 2023, a crise Yanomami expôs o garimpo ilegal e mortes por desnutrição. Comunidades isoladas precisam de informação, socorro e voz pública. Sem celular, sem energia, com adoecimento em massa.',
+     pop:'~30 mil indígenas + atenção nacional', urg:'Crise humanitária',
+     hint:'Áreas onde celular não chega, hospitais distantes. Que tecnologia chega sem cabos nem torres?',
+     ideal:{radio:[15,25], tv:[10,20], satelite:[35,50], internet:[10,20], alt:[10,20]},
+     explain:{
+       radio:'Rádios comunitárias indígenas (em línguas locais) seguem decisivas.',
+       tv:'TV amplifica a crise para o Brasil ver — pressiona políticas públicas.',
+       satelite:'Internet via satélite (Starlink, Conecta Amazônia) é hoje a maior aposta para terras indígenas.',
+       internet:'Móvel não chega sem torres — mas via satélite, sim.',
+       alt:'Agentes de saúde indígena presenciais são insubstituíveis.'
+     }},
+    {decade:2025, tag:'ENCHENTE NA AMAZÔNIA', urgency:'URGENTE',
+     title:'Cheia recorde isola cidades inteiras',
+     text:'Manaus e cidades do interior do Amazonas sofrem com a maior cheia da história. Comunidades inteiras isoladas, energia oscilando, sinal de celular instável. Socorro precisa coordenar evacuações.',
+     pop:'~400 mil afetados diretamente', urg:'Horas críticas',
+     hint:'Energia cai, torres ficam submersas, mas a água ainda permite comunicação por rádio e satélite.',
+     ideal:{radio:[25,40], tv:[10,20], satelite:[25,40], internet:[10,20], alt:[10,20]},
+     explain:{
+       radio:'Rádio AM/FM permanece ligado mesmo quando celular cai — fundamental em desastres.',
+       tv:'TV ajuda quem ainda tem energia a saber das rotas de fuga.',
+       satelite:'Quando torres caem, comunicações de emergência migram para satélite.',
+       internet:'Funciona em ilhas — quem tem dados consegue, mas muitos perdem.',
+       alt:'Barcos e voluntários presenciais salvam vidas onde nada mais chega.'
+     }},
+    {decade:2025, tag:'CONECTIVIDADE ESCOLAR', urgency:'IMPORTANTE',
+     title:'Escolas rurais sem internet, mesmo com 5G nas capitais',
+     text:'Em 2025, Manaus tem 5G — mas escolas do interior do Amazonas e de Rondônia seguem sem internet. Alunos não acessam plataformas, professores não atualizam currículo. A defasagem cresce.',
+     pop:'~800 mil alunos no Norte', urg:'Defasagem cumulativa',
+     hint:'Solução de prazo médio. Como garantir conexão onde fibra óptica nunca chegou?',
+     ideal:{radio:[10,20], tv:[15,25], satelite:[30,45], internet:[15,25], alt:[5,15]},
+     explain:{
+       radio:'Rádios educativos comunitários complementam — mas não substituem internet hoje.',
+       tv:'TV digital com canais educativos ainda funciona como apoio.',
+       satelite:'Internet via satélite é hoje a aposta principal para escolas rurais isoladas.',
+       internet:'4G/5G expandindo — mas precisa de torres novas, anos de investimento.',
+       alt:'Conteúdo offline (pendrives, livros) supre lacunas até a conexão chegar.'
+     }},
+    {decade:2025, tag:'INCÊNDIOS NA FLORESTA', urgency:'URGENTE',
+     title:'Queimadas batem recorde, fumaça atinge cidades',
+     text:'Incêndios na floresta amazônica fazem fumaça chegar a Manaus, Porto Velho e até São Paulo. Comunidades ribeirinhas precisam evacuar. Brigadistas precisam coordenar. Mundo precisa saber.',
+     pop:'~1,5 milhão afetados', urg:'Crise contínua de meses',
+     hint:'Crise simultânea local (evacuar), nacional (mobilizar) e global (pressionar).',
+     ideal:{radio:[25,35], tv:[20,30], satelite:[20,30], internet:[15,25], alt:[5,15]},
+     explain:{
+       radio:'Rádios locais informam comunidades sobre rotas de fuga e brigadistas.',
+       tv:'TV nacional e internacional mobiliza opinião pública e pressão política.',
+       satelite:'Imagens de satélite (INPE) documentam queimadas — base para denúncias globais.',
+       internet:'Redes sociais amplificam, mas dependem de quem tem acesso.',
+       alt:'Brigadistas indígenas presenciais são a linha de frente.'
+     }}
+  ],
+
+  nordeste: [
+    // ANOS 80
+    {decade:1980, tag:'GREVE NO SERTÃO', urgency:'IMPORTANTE',
+     title:'Trabalhadores rurais querem se organizar',
+     text:'Trabalhadores rurais em Pernambuco e Paraíba querem se mobilizar. A maioria não lê. Espalhados por dezenas de cidades pequenas. Sem telefone fixo. Como divulgar reuniões e pautas?',
+     pop:'~3 milhões em zona rural', urg:'Janela de semanas',
+     hint:'População rural, com baixa alfabetização. Comunicação oral é a chave.',
+     ideal:{radio:[45,60], tv:[10,20], satelite:[10,20], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio era o meio mais acessível e oral — chegava direto no sertão.',
+       tv:'TV existia mas era luxo no sertão dos anos 80.',
+       satelite:'Pouco aplicável para mobilização local.',
+       internet:'Não existia.',
+       alt:'Lideranças sindicais presenciais multiplicavam o alcance porta-a-porta.'
+     }},
+    {decade:1980, tag:'SECA HISTÓRICA', urgency:'URGENTE',
+     title:'Sertão sofre maior seca em décadas',
+     text:'Anos sem chuva. Pessoas migrando, fome, êxodo rural. Governo precisa coordenar distribuição de água e comida em centenas de municípios isolados.',
+     pop:'~10 milhões afetados', urg:'Crise contínua',
+     hint:'Como informar milhões em municípios isolados sobre pontos de distribuição? Pense alcance + oralidade.',
+     ideal:{radio:[40,55], tv:[15,25], satelite:[15,25], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio era o canal central — alcançava cidades pequenas e o sertão.',
+       tv:'TV ajudou nas cidades médias.',
+       satelite:'Satélite garantia o sinal de TV chegar a retransmissoras locais.',
+       internet:'Não existia.',
+       alt:'Lideranças religiosas e comunitárias coordenavam distribuição no presencial.'
+     }},
+    {decade:1980, tag:'CARNAVAL DE OLINDA', urgency:'MÉDIO',
+     title:'Cobertura cultural do carnaval para o Brasil',
+     text:'O carnaval de Olinda e Salvador atrai turistas e atenção nacional. Imprensa quer cobrir, comerciantes querem divulgar, organizadores precisam informar mudanças.',
+     pop:'~500 mil pessoas + audiência nacional', urg:'Janela de dias',
+     hint:'Som, imagem, festa. Audiência grande, urbana e nacional. Tecnologias da época podiam transmitir cor e som?',
+     ideal:{radio:[25,35], tv:[35,50], satelite:[15,25], internet:[0,0], alt:[5,15]},
+     explain:{
+       radio:'Rádio era essencial para divulgar trios e blocos para a população local.',
+       tv:'TV ao vivo era o grande veículo dos anos 80 para eventos culturais.',
+       satelite:'Satélite levava o sinal de TV de Olinda para o Brasil inteiro.',
+       internet:'Não existia.',
+       alt:'Pouco relevante para evento desse porte.'
+     }},
+    {decade:1980, tag:'ELEIÇÕES DIRETAS 1989', urgency:'URGENTE',
+     title:'Primeira eleição direta para presidente',
+     text:'1989: o Brasil vota direto para presidente após 25 anos. Campanhas precisam chegar em cada uma das centenas de cidades do Nordeste, com pluralidade de candidatos.',
+     pop:'~30 milhões de eleitores no NE', urg:'Janela curta',
+     hint:'Pluralidade política, milhões de eleitores, muitos analfabetos. Como garantir informação democrática?',
+     ideal:{radio:[35,50], tv:[30,45], satelite:[10,20], internet:[0,0], alt:[10,20]},
+     explain:{
+       radio:'Horário gratuito eleitoral no rádio chegava em todo o sertão.',
+       tv:'TV foi decisiva — a primeira eleição "televisiva" da história brasileira.',
+       satelite:'Satélite levava o horário eleitoral para retransmissoras.',
+       internet:'Não existia.',
+       alt:'Comícios presenciais ainda eram fundamentais.'
+     }},
+    // 1990
+    {decade:1990, tag:'PLANO REAL', urgency:'IMPORTANTE',
+     title:'Nova moeda exige educação financeira em massa',
+     text:'1994: chega o Real. Brasileiros precisam entender o que é URV, como converter preços, como evitar serem enganados. No Nordeste, com baixa escolaridade e muita pobreza, o desafio é maior.',
+     pop:'~45 milhões no NE', urg:'Janela de meses',
+     hint:'Conteúdo educativo, complexo, para todas as classes sociais. Repetição e múltiplos canais.',
+     ideal:{radio:[35,45], tv:[35,45], satelite:[10,15], internet:[0,5], alt:[10,15]},
+     explain:{
+       radio:'Rádio explicava a transição diariamente, em linguagem simples.',
+       tv:'Campanhas oficiais na TV foram diárias durante meses.',
+       satelite:'Distribuía o sinal de TV para o interior.',
+       internet:'Incipiente, ainda não educativa em massa.',
+       alt:'Bancos com agentes presenciais explicavam a conversão.'
+     }},
+    {decade:1990, tag:'EPIDEMIA DE DENGUE', urgency:'URGENTE',
+     title:'Surto se espalha pelo Nordeste',
+     text:'Anos 90 trazem grandes surtos de dengue. Prevenção precisa chegar nas casas: remover água parada, reconhecer sintomas, procurar postos. Audiência grande, mensagem repetitiva.',
+     pop:'~5 milhões em risco', urg:'Sanitária — semanas',
+     hint:'Mensagem repetitiva, prática, com imagens (de focos do mosquito) ajudando.',
+     ideal:{radio:[30,40], tv:[35,45], satelite:[10,15], internet:[0,5], alt:[10,20]},
+     explain:{
+       radio:'Rádio repete a mensagem várias vezes ao dia.',
+       tv:'TV mostra IMAGENS do mosquito e dos focos — essencial para reconhecimento.',
+       satelite:'Levava sinal de TV a cidades menores.',
+       internet:'Ainda pouco relevante em massa.',
+       alt:'Agentes de saúde indo casa a casa eram (e ainda são) decisivos.'
+     }},
+    {decade:1990, tag:'PRIMEIROS PROVEDORES', urgency:'OPORTUNIDADE',
+     title:'Universidades nordestinas conectam à internet',
+     text:'1995: a Web populariza. Universidades em Recife, Salvador, Fortaleza se conectam. Pesquisadores querem acessar artigos internacionais, alunos querem aprender. Como expandir?',
+     pop:'Estudantes e pesquisadores', urg:'Estratégia de anos',
+     hint:'Tecnologia nova, público específico (acadêmico, urbano). Não substitui os outros meios ainda.',
+     ideal:{radio:[15,25], tv:[15,25], satelite:[15,25], internet:[20,35], alt:[10,20]},
+     explain:{
+       radio:'Permanecia essencial para o grande público.',
+       tv:'TV ainda dominava informação geral.',
+       satelite:'Conexões internacionais de dados passavam por satélite.',
+       internet:'Aposta no futuro: começava nas universidades e crescia.',
+       alt:'Material impresso continuava sendo o suporte principal.'
+     }},
+    {decade:1990, tag:'EXPANSÃO DA TV', urgency:'MÉDIO',
+     title:'Cidades pequenas ganham retransmissoras',
+     text:'Anos 90: TVs locais e retransmissoras se espalham pelo interior do Nordeste. Permitem programação regional, mas dependem de antenas e energia.',
+     pop:'~10 milhões em interior', urg:'Anos de expansão',
+     hint:'Cidades pequenas, ganhando acesso aos poucos. Mistura de tecnologias é o caminho.',
+     ideal:{radio:[30,40], tv:[30,45], satelite:[15,25], internet:[0,10], alt:[10,15]},
+     explain:{
+       radio:'Continuava sendo o meio mais penetrante no interior.',
+       tv:'Crescia rápido com retransmissoras locais.',
+       satelite:'Levava sinal das emissoras nacionais para retransmissoras.',
+       internet:'Incipiente fora das capitais.',
+       alt:'Jornais impressos locais cresciam junto com a TV regional.'
+     }},
+    // 2025
+    {decade:2025, tag:'SECA E AGRICULTURA FAMILIAR', urgency:'IMPORTANTE',
+     title:'Pequenos agricultores precisam de previsão e crédito',
+     text:'A seca volta a castigar o sertão. Pequenos agricultores precisam de previsão de chuvas, informações sobre crédito (Pronaf), técnicas de convivência com a seca. Muitos têm celular hoje.',
+     pop:'~3 milhões de agricultores', urg:'Estratégia contínua',
+     hint:'Hoje muitos têm celular — mas conexão é instável e quem é mais velho ainda usa rádio.',
+     ideal:{radio:[30,40], tv:[15,25], satelite:[10,20], internet:[20,30], alt:[10,15]},
+     explain:{
+       radio:'Programas rurais no rádio são ouvidos por agricultores no campo, durante o trabalho.',
+       tv:'TV traz programas como Globo Rural.',
+       satelite:'Internet via satélite começa a chegar em sítios mais isolados.',
+       internet:'WhatsApp transformou a comunicação rural — informações sobre preços e crédito.',
+       alt:'Sindicatos rurais e Emater seguem com agentes presenciais.'
+     }},
+    {decade:2025, tag:'ENCHENTES NO LITORAL', urgency:'URGENTE',
+     title:'Chuvas históricas atingem Recife e Petrópolis-style',
+     text:'Chuvas extremas (cada vez mais frequentes com mudança climática) inundam morros e periferias. Defesa Civil precisa avisar evacuação. Energia cai, celulares descarregam.',
+     pop:'~500 mil afetados', urg:'Horas críticas',
+     hint:'Sem energia, celular descarrega. Defesa Civil precisa enviar alertas em massa. O que ainda funciona?',
+     ideal:{radio:[35,45], tv:[15,25], satelite:[10,20], internet:[15,25], alt:[10,15]},
+     explain:{
+       radio:'Rádio AM/FM funciona com pilha — fundamental em desastres.',
+       tv:'Para quem ainda tem energia, mostra mapas e rotas de evacuação.',
+       satelite:'Defesa Civil usa comunicação satelital para coordenação.',
+       internet:'SMS de alerta da Defesa Civil + redes sociais (enquanto há sinal).',
+       alt:'Voluntários nos bairros guiando evacuação.'
+     }},
+    {decade:2025, tag:'FAKE NEWS POLÍTICAS', urgency:'IMPORTANTE',
+     title:'Eleições com desinformação em massa via WhatsApp',
+     text:'Em eleições recentes, fake news se espalharam por grupos de WhatsApp no Nordeste. Como garantir informação política confiável, em região com forte tradição oral e baixa educação midiática?',
+     pop:'~40 milhões de eleitores', urg:'Janela de eleição',
+     hint:'WhatsApp espalha boato. Que canais TRADICIONAIS ainda têm credibilidade pra checagem?',
+     ideal:{radio:[25,35], tv:[30,40], satelite:[5,15], internet:[20,30], alt:[10,15]},
+     explain:{
+       radio:'Rádios locais (com âncoras conhecidos) ainda são referência de credibilidade.',
+       tv:'TV aberta segue sendo principal fonte de informação para a maioria.',
+       satelite:'Distribui sinal de TV.',
+       internet:'Educação midiática crítica precisa chegar pelos próprios canais digitais.',
+       alt:'Agentes comunitários e professores fazem a ponte humana.'
+     }},
+    {decade:2025, tag:'PIX E INCLUSÃO FINANCEIRA', urgency:'MÉDIO',
+     title:'Bancarização digital chega ao sertão',
+     text:'Pix transformou pagamentos no Brasil. No sertão, idosos sem celular ou sem internet ficam de fora. Programas sociais (Bolsa Família) exigem banco digital. Como incluir?',
+     pop:'~5 milhões em risco de exclusão', urg:'Inclusão contínua',
+     hint:'Tecnologia digital sem inclusão presencial deixa idosos e analfabetos para trás.',
+     ideal:{radio:[20,30], tv:[20,30], satelite:[5,15], internet:[15,25], alt:[15,25]},
+     explain:{
+       radio:'Rádios explicam como usar Pix, em linguagem simples.',
+       tv:'Campanhas educativas em TV aberta.',
+       satelite:'Distribuição de sinal.',
+       internet:'Tutoriais em redes sociais — para quem já tem acesso.',
+       alt:'Agentes presenciais (correios, lotéricas, voluntários) ajudam idosos.'
+     }}
+  ],
+
+  'centro-oeste': [
+    // 1980
+    {decade:1980, tag:'COLONIZAÇÃO DO CERRADO', urgency:'IMPORTANTE',
+     title:'Famílias migram para Mato Grosso e Goiás',
+     text:'Programas de colonização levam famílias do Sul ao cerrado nos anos 80. Distâncias enormes, infraestrutura inexistente. Precisam de informação sobre terras, créditos, técnicas agrícolas.',
+     pop:'~500 mil migrantes', urg:'Anos de expansão',
+     hint:'Distâncias enormes, baixa densidade. Que tecnologia cobre vazios com pouco custo unitário?',
+     ideal:{radio:[35,50], tv:[10,20], satelite:[25,35], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio era o companheiro do colono no cerrado.',
+       tv:'Pouco alcance em fazendas isoladas.',
+       satelite:'Levava sinal de rádio/TV para retransmissoras nas novas cidades.',
+       internet:'Não existia.',
+       alt:'Cooperativas e correios faziam a ponte com a cidade.'
+     }},
+    {decade:1980, tag:'CONSTRUÇÃO DE BRASÍLIA', urgency:'IMPORTANTE',
+     title:'Cidade-satélite cresce sem infraestrutura',
+     text:'Cidades-satélites de Brasília crescem rápido. Migrantes pobres chegam buscando trabalho. Sem informação sobre saúde, educação, direitos. Como integrá-los?',
+     pop:'~1 milhão em cidades-satélites', urg:'Acolhimento contínuo',
+     hint:'População urbana mas pobre, em crescimento. Múltiplos canais para integrar migrantes.',
+     ideal:{radio:[30,40], tv:[30,40], satelite:[10,20], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio era o meio principal nas casas humildes.',
+       tv:'TV crescia rápido em áreas urbanas, mesmo periféricas.',
+       satelite:'Distribuição de sinal.',
+       internet:'Não existia.',
+       alt:'Igrejas e associações comunitárias acolhiam migrantes.'
+     }},
+    {decade:1980, tag:'PANTANAL ISOLADO', urgency:'MÉDIO',
+     title:'Fazendas pantaneiras precisam comunicar',
+     text:'Fazendas no Pantanal são imensas e isoladas. Comunicação entre fazendeiros, peões e cidades é difícil. Emergências (acidentes, doenças do gado) exigem rapidez.',
+     pop:'~50 mil pessoas dispersas', urg:'Necessidade contínua',
+     hint:'Imensidão, isolamento, poucas pessoas. Rádios amadores e satélite têm papel especial aqui.',
+     ideal:{radio:[40,55], tv:[5,15], satelite:[30,45], internet:[0,0], alt:[10,20]},
+     explain:{
+       radio:'Rádio era a "linha telefônica" do Pantanal — comunicação entre fazendas.',
+       tv:'Quase inexistente em fazendas remotas.',
+       satelite:'Telefones via satélite começavam a aparecer para emergências.',
+       internet:'Não existia.',
+       alt:'Cavaleiros levando recados, em casos extremos.'
+     }},
+    {decade:1980, tag:'EXPANSÃO DO AGRONEGÓCIO', urgency:'MÉDIO',
+     title:'Mercado de grãos exige preços rápidos',
+     text:'Soja e milho viram cultura forte no Centro-Oeste. Fazendeiros precisam acompanhar preços internacionais, clima, técnicas. Informação rápida vira ouro.',
+     pop:'~200 mil fazendas', urg:'Diária',
+     hint:'Audiência específica (fazendeiros), com dinheiro para tecnologia, mas em locais remotos.',
+     ideal:{radio:[30,40], tv:[20,30], satelite:[30,40], internet:[0,0], alt:[5,15]},
+     explain:{
+       radio:'Rádios rurais traziam cotações diárias.',
+       tv:'Programas como o Globo Rural informavam fazendeiros.',
+       satelite:'Comunicação fazenda-cidade via satélite começava a aparecer.',
+       internet:'Ainda não existia.',
+       alt:'Jornais e revistas especializadas chegavam por correio.'
+     }},
+    // 1990
+    {decade:1990, tag:'INCÊNDIOS NO PANTANAL', urgency:'URGENTE',
+     title:'Queimadas devastam o bioma',
+     text:'Queimadas no Pantanal nos anos 90. Brigadistas precisam coordenar, populações precisam evacuar, imprensa mundial cobre. Sem celular em muitos lugares.',
+     pop:'~100 mil afetados + cobertura nacional', urg:'Crise de semanas',
+     hint:'Crise simultânea local (brigada) e nacional (imprensa). Pantanal é vasto e remoto.',
+     ideal:{radio:[25,35], tv:[25,35], satelite:[25,40], internet:[5,15], alt:[10,15]},
+     explain:{
+       radio:'Rádios locais coordenavam brigadistas.',
+       tv:'TV nacional pressionava por respostas oficiais.',
+       satelite:'Imagens via satélite mostravam dimensão da tragédia.',
+       internet:'Começava a permitir mobilização de ONGs internacionais.',
+       alt:'Brigadistas voluntários presenciais eram fundamentais.'
+     }},
+    {decade:1990, tag:'NOVAS UNIVERSIDADES', urgency:'MÉDIO',
+     title:'Expansão do ensino superior público',
+     text:'Anos 90 trazem novas universidades federais em Goiás, MS, MT. Estudantes querem se conectar com pesquisas nacionais e internacionais. Bibliotecas precisam acervo. Internet começa.',
+     pop:'~50 mil estudantes', urg:'Contínua',
+     hint:'Público acadêmico em centros urbanos. Internet começa a fazer sentido aqui.',
+     ideal:{radio:[10,20], tv:[15,25], satelite:[20,30], internet:[20,30], alt:[15,25]},
+     explain:{
+       radio:'Pouco relevante para acadêmicos urbanos.',
+       tv:'TV educativa universitária existia mas era marginal.',
+       satelite:'Conexões internacionais passavam por satélite.',
+       internet:'Aposta crescente — pesquisa científica precisa dela.',
+       alt:'Livros, periódicos impressos, viagens acadêmicas ainda dominavam.'
+     }},
+    {decade:1990, tag:'IMPEACHMENT 1992', urgency:'URGENTE',
+     title:'Brasil acompanha caras-pintadas',
+     text:'1992: jovens pintam o rosto e pedem impeachment de Collor. Em Brasília e nas capitais do Centro-Oeste, manifestações se multiplicam. Como mobilizar mais gente?',
+     pop:'Milhões de jovens', urg:'Janela de semanas',
+     hint:'Mobilização política, jovens, vibração nacional. O que conecta o país?',
+     ideal:{radio:[20,30], tv:[40,55], satelite:[15,25], internet:[0,5], alt:[10,20]},
+     explain:{
+       radio:'Rádios FM eram trilha sonora dos jovens — informavam manifestações.',
+       tv:'TV ao vivo foi decisiva — mobilizou milhões.',
+       satelite:'Distribuição de sinal.',
+       internet:'Apenas em universidades — ainda muito limitada.',
+       alt:'Estudantes coordenavam presencialmente em cada cidade.'
+     }},
+    {decade:1990, tag:'AGRONEGÓCIO DIGITAL', urgency:'OPORTUNIDADE',
+     title:'Cotações em tempo real chegam pela internet',
+     text:'Final dos anos 90: fazendeiros começam a acessar bolsas internacionais pela internet. Quem se conecta primeiro lucra mais. Mas é minoria.',
+     pop:'~5 mil grandes produtores', urg:'Vantagem competitiva',
+     hint:'Audiência específica, com poder aquisitivo. Tecnologia nova vira diferencial competitivo.',
+     ideal:{radio:[20,30], tv:[15,25], satelite:[20,30], internet:[20,35], alt:[5,15]},
+     explain:{
+       radio:'Permanecia importante para os pequenos.',
+       tv:'Programas de mercado seguiam relevantes.',
+       satelite:'Comunicações de longa distância passavam por satélite.',
+       internet:'Diferencial dos grandes — começo da agricultura de precisão.',
+       alt:'Consultores presenciais e revistas especializadas seguiam fortes.'
+     }},
+    // 2025
+    {decade:2025, tag:'AGRO 4.0', urgency:'IMPORTANTE',
+     title:'Drones, IoT e IA no campo',
+     text:'Agricultura de precisão exige internet rápida em fazendas. GPS, drones, sensores. Mas o Centro-Oeste tem áreas onde 5G não chega. Pequenos produtores ficam para trás.',
+     pop:'~500 mil produtores rurais', urg:'Transição contínua',
+     hint:'Tecnologia avançada, mas conexão é desigual. Internet via satélite muda o jogo.',
+     ideal:{radio:[15,25], tv:[10,20], satelite:[20,35], internet:[25,35], alt:[5,15]},
+     explain:{
+       radio:'Mantém papel para pequenos produtores.',
+       tv:'Programas rurais persistem.',
+       satelite:'Internet via satélite (Starlink) revoluciona conectividade no campo.',
+       internet:'4G/5G chega aos poucos — mas só nas margens das cidades.',
+       alt:'Cooperativas e Embrapa ainda fazem extensão rural presencial.'
+     }},
+    {decade:2025, tag:'INCÊNDIOS RECORDE PANTANAL', urgency:'URGENTE',
+     title:'Pantanal queima como nunca',
+     text:'Em 2020 e 2024, o Pantanal teve queimadas históricas. Brigadistas, indígenas e populações ribeirinhas precisam comunicar evacuações e socorro. Sinal cai onde mais precisa.',
+     pop:'~150 mil afetados + bioma inteiro', urg:'Semanas críticas',
+     hint:'Crise em área remota, onde celular já é precário em situação normal.',
+     ideal:{radio:[25,35], tv:[15,25], satelite:[25,40], internet:[15,25], alt:[10,20]},
+     explain:{
+       radio:'Brigadistas usam rádio para coordenação no terreno.',
+       tv:'Cobertura nacional pressiona governos a agirem.',
+       satelite:'Comunicação satelital quando torres queimam ou caem.',
+       internet:'Imagens de satélite e redes sociais documentam tragédia.',
+       alt:'Voluntários e indígenas no terreno são linha de frente.'
+     }},
+    {decade:2025, tag:'BRASÍLIA POLÍTICA', urgency:'IMPORTANTE',
+     title:'Manifestações democráticas exigem coordenação',
+     text:'Após eventos como 8 de janeiro de 2023, manifestações democráticas pedem mobilização rápida e informada. Como organizar, distinguir fato de boato, agir rápido?',
+     pop:'~3 milhões DF', urg:'Janela de dias',
+     hint:'Mobilização urbana, jovem, mas com risco de desinformação. Múltiplos canais.',
+     ideal:{radio:[15,25], tv:[20,30], satelite:[5,15], internet:[30,45], alt:[5,15]},
+     explain:{
+       radio:'Mantém papel para faixa etária mais velha.',
+       tv:'Cobertura ao vivo informa quem está em casa.',
+       satelite:'Distribui sinal.',
+       internet:'Redes sociais são canal principal de mobilização hoje.',
+       alt:'Lideranças presenciais e plurais mantêm o tecido democrático.'
+     }},
+    {decade:2025, tag:'PIX E IDOSOS', urgency:'MÉDIO',
+     title:'Inclusão digital de aposentados',
+     text:'Aposentados no Centro-Oeste precisam usar bancos digitais, Pix, golpes proliferam. Muitos têm celular mas pouca alfabetização digital. Como incluir e proteger?',
+     pop:'~1,5 milhão de idosos', urg:'Educação contínua',
+     hint:'Idosos: alguns usam celular, outros não. Múltiplos canais e ritmo lento.',
+     ideal:{radio:[25,35], tv:[30,40], satelite:[5,10], internet:[15,25], alt:[15,20]},
+     explain:{
+       radio:'Programas em rádio com linguagem simples explicam golpes.',
+       tv:'TV aberta segue sendo o principal canal de idosos.',
+       satelite:'Distribuição.',
+       internet:'Tutoriais para quem já tem celular.',
+       alt:'Centros de convivência e voluntários ensinam pessoalmente.'
+     }}
+  ],
+
+  sudeste: [
+    // 1980
+    {decade:1980, tag:'POLUIÇÃO EM CUBATÃO', urgency:'URGENTE',
+     title:'Vale da morte ameaça populações',
+     text:'Cubatão é "vale da morte" nos anos 80 por poluição industrial. Crianças nascem com problemas, populações precisam ser alertadas, governo precisa agir. Imprensa nacional cobre.',
+     pop:'~100 mil afetados + atenção nacional', urg:'Crise sanitária contínua',
+     hint:'Área urbana densa, atenção nacional, infraestrutura existente. Que canais funcionam bem aqui?',
+     ideal:{radio:[25,35], tv:[40,55], satelite:[5,15], internet:[0,0], alt:[10,15]},
+     explain:{
+       radio:'Rádios locais informavam moradores diariamente.',
+       tv:'TV foi decisiva — imagens chocantes mobilizaram opinião nacional.',
+       satelite:'Pouco aplicável neste cenário urbano.',
+       internet:'Não existia.',
+       alt:'Movimento ambientalista presencial articulava denúncias.'
+     }},
+    {decade:1980, tag:'GREVES NO ABC', urgency:'IMPORTANTE',
+     title:'Metalúrgicos paralisam São Paulo',
+     text:'O ABC paulista vive greves históricas. Sindicatos precisam mobilizar trabalhadores, mídia precisa cobrir, governo precisa responder. Pluralidade de vozes em conflito.',
+     pop:'~500 mil trabalhadores', urg:'Janela de semanas',
+     hint:'Mobilização urbana, classe operária, conflito político. Pluralidade de canais.',
+     ideal:{radio:[30,40], tv:[35,45], satelite:[5,15], internet:[0,0], alt:[10,20]},
+     explain:{
+       radio:'Rádios eram acompanhadas nas fábricas, durante o trabalho.',
+       tv:'TV trazia as greves para a sala de jantar do Brasil.',
+       satelite:'Distribuição de sinal.',
+       internet:'Não existia.',
+       alt:'Assembleias presenciais (estádios lotados) eram coração do movimento.'
+     }},
+    {decade:1980, tag:'COPA DE 86', urgency:'MÉDIO',
+     title:'Brasil joga Copa do Mundo no México',
+     text:'Copa de 86. Brasil joga. Audiência recorde de TV. Comerciantes querem aproveitar, torcida quer informação, imprensa quer cobertura ao vivo.',
+     pop:'~80 milhões de brasileiros', urg:'Janela de semanas',
+     hint:'Audiência massiva, urbana, com poder aquisitivo. Tecnologia da época para som+imagem ao vivo?',
+     ideal:{radio:[30,40], tv:[40,55], satelite:[15,25], internet:[0,0], alt:[0,10]},
+     explain:{
+       radio:'Rádio narrava ao vivo — companheira de quem trabalhava.',
+       tv:'TV foi protagonista — primeira Copa com cobertura quase total.',
+       satelite:'Transmissão internacional via satélite — pioneirismo da época.',
+       internet:'Não existia.',
+       alt:'Irrelevante para evento desse porte.'
+     }},
+    {decade:1980, tag:'METRÔ DE SP', urgency:'MÉDIO',
+     title:'Sistema de transporte público expande',
+     text:'Metrô de SP cresce. Passageiros precisam aprender a usar, conhecer linhas, horários. Movimento diário gigante. Como informar usuários e impactar comportamentos?',
+     pop:'~5 milhões de paulistanos', urg:'Educação contínua',
+     hint:'Audiência urbana grande. Multiplos pontos de contato no dia a dia.',
+     ideal:{radio:[20,30], tv:[30,40], satelite:[0,10], internet:[0,0], alt:[20,30]},
+     explain:{
+       radio:'Rádio com informações de trânsito e transporte.',
+       tv:'Campanhas oficiais nas TVs.',
+       satelite:'Pouco aplicável.',
+       internet:'Não existia.',
+       alt:'Cartazes, panfletos, funcionários no terminal — comunicação presencial é forte em transporte.'
+     }},
+    // 1990
+    {decade:1990, tag:'PRIMEIRA INTERNET COMERCIAL', urgency:'OPORTUNIDADE',
+     title:'Brasil entra na era digital (1990)',
+     text:'1990: Embratel oferece os primeiros serviços de internet no Brasil. Universidades, depois empresas, depois alguns lares. Onde começar a investir?',
+     pop:'Inicialmente acadêmico/empresarial', urg:'Estratégia de anos',
+     hint:'Tecnologia nova, audiência pequena mas estratégica. Outros meios ainda fazem o trabalho pesado.',
+     ideal:{radio:[15,25], tv:[20,30], satelite:[15,25], internet:[20,35], alt:[10,20]},
+     explain:{
+       radio:'Permanecia central para o grande público.',
+       tv:'Aberta seguia dominando informação.',
+       satelite:'Distribuição de sinal e dados internacionais.',
+       internet:'Aposta estratégica em centros urbanos do Sudeste.',
+       alt:'Material impresso, eventos — ainda fortes.'
+     }},
+    {decade:1990, tag:'TRAGÉDIA EM PETRÓPOLIS', urgency:'URGENTE',
+     title:'Chuvas históricas devastam serra',
+     text:'Anos 90: deslizamentos em Petrópolis e região serrana. Centenas de mortos, comunidades isoladas, energia caída. Como salvar vidas e mobilizar ajuda?',
+     pop:'~200 mil afetados', urg:'Horas críticas',
+     hint:'Desastre em área urbana mas serrana, com energia caindo. Atenção mídia nacional + comunicação local.',
+     ideal:{radio:[35,45], tv:[25,35], satelite:[15,25], internet:[5,15], alt:[10,15]},
+     explain:{
+       radio:'Rádios locais (a pilha) coordenam evacuação.',
+       tv:'TV mobiliza ajuda nacional, mostra dimensão.',
+       satelite:'Comunicações de emergência via satélite.',
+       internet:'Incipiente — ainda não era canal de mobilização em massa.',
+       alt:'Bombeiros, Defesa Civil, voluntários — presencial salva vidas.'
+     }},
+    {decade:1990, tag:'PLANO REAL EM SP', urgency:'IMPORTANTE',
+     title:'Empresas se adaptam à nova moeda',
+     text:'1994: Plano Real exige adaptação econômica em SP, polo financeiro. Empresas, comerciantes, consumidores. Pluralidade de canais e públicos.',
+     pop:'~30 milhões no SE', urg:'Janela de meses',
+     hint:'Mensagem complexa para todos os públicos, em centros urbanos densos. Multiplicidade.',
+     ideal:{radio:[25,35], tv:[35,45], satelite:[10,15], internet:[5,15], alt:[10,15]},
+     explain:{
+       radio:'Programas de economia popularizam conceitos.',
+       tv:'Campanhas oficiais diárias.',
+       satelite:'Distribuição.',
+       internet:'Bancos começam a oferecer informação online — primeiro internet banking.',
+       alt:'Bancos com gerentes presenciais explicavam a conversão.'
+     }},
+    {decade:1990, tag:'CULTURA POP DOS 90', urgency:'OPORTUNIDADE',
+     title:'MTV e revistas dominam jovens',
+     text:'Anos 90: MTV no Brasil, revistas de música, cinemas multiplex. Mercado jovem urbano floresce. Como atingir adolescentes e jovens adultos?',
+     pop:'~20 milhões de jovens', urg:'Contínua',
+     hint:'Público jovem urbano. Múltiplas mídias culturais. Internet começa a aparecer no fim da década.',
+     ideal:{radio:[30,40], tv:[35,45], satelite:[5,15], internet:[10,20], alt:[5,15]},
+     explain:{
+       radio:'Rádio FM era trilha sonora dos jovens.',
+       tv:'MTV, novelas, programas jovens dominavam.',
+       satelite:'Distribuição.',
+       internet:'Final dos 90: ICQ, salas de chat — começo das comunidades online.',
+       alt:'Revistas (Capricho, MTV) e cinemas — cultura presencial forte.'
+     }},
+    // 2025
+    {decade:2025, tag:'APAGÃO DO META', urgency:'URGENTE',
+     title:'WhatsApp, Instagram e Facebook caem',
+     text:'As principais plataformas digitais caem por horas. Comércio paralisa, escolas dependem do WhatsApp para comunicar com pais, hospitais usam para casos não urgentes. Que canais alternativos?',
+     pop:'~80 milhões no SE', urg:'Horas',
+     hint:'Quando o digital cai, o que vocês têm? Pense em redundância.',
+     ideal:{radio:[25,35], tv:[25,35], satelite:[10,20], internet:[15,25], alt:[15,20]},
+     explain:{
+       radio:'Rádio (FM, web rádios alternativas) volta a relevância em apagões.',
+       tv:'TV aberta cobre a crise em tempo real.',
+       satelite:'Comunicações satelitais permanecem.',
+       internet:'Outras plataformas (Telegram, SMS) absorvem fluxo.',
+       alt:'Comunicação presencial e telefone fixo viram backup essencial.'
+     }},
+    {decade:2025, tag:'PROFESSORES vs IA', urgency:'IMPORTANTE',
+     title:'Educação na era da IA generativa',
+     text:'Alunos usam IA para tarefas. Professores precisam adaptar pedagogia, escolas debatem políticas. Pais querem entender. Como informar e formar opinião pública crítica?',
+     pop:'~20 milhões na educação', urg:'Transformação contínua',
+     hint:'Mensagem complexa, técnica e crítica. Diferentes públicos (professores, pais, alunos). Educação midiática é central.',
+     ideal:{radio:[15,25], tv:[20,30], satelite:[5,10], internet:[30,45], alt:[10,20]},
+     explain:{
+       radio:'Programas educativos discutem tecnologia.',
+       tv:'TV abre debates públicos sobre IA na educação.',
+       satelite:'Distribuição.',
+       internet:'Onde acontece o uso e o debate da IA — formação digital crítica essencial.',
+       alt:'Formações presenciais de professores, círculos de pais.'
+     }},
+    {decade:2025, tag:'ENCHENTES EM SÃO SEBASTIÃO', urgency:'URGENTE',
+     title:'Litoral norte é atingido por chuva extrema',
+     text:'Como em 2023, chuvas extremas (clima) destroem comunidades costeiras. Energia cai, estradas bloqueadas, celulares descarregam. Defesa Civil precisa avisar.',
+     pop:'~200 mil afetados', urg:'Horas',
+     hint:'Áreas urbano-litorâneas, mas com infraestrutura colapsada. Sistema de alertas precisa funcionar.',
+     ideal:{radio:[35,45], tv:[20,30], satelite:[15,25], internet:[15,25], alt:[5,15]},
+     explain:{
+       radio:'Rádio funciona com pilha quando luz cai.',
+       tv:'Para quem tem energia, mostra rotas.',
+       satelite:'Defesa Civil usa comunicação satelital.',
+       internet:'SMS de alerta + redes sociais (enquanto há sinal).',
+       alt:'Bombeiros, vizinhos, voluntários na evacuação.'
+     }},
+    {decade:2025, tag:'ELEIÇÕES E DESINFORMAÇÃO', urgency:'IMPORTANTE',
+     title:'Combate à fake news em metrópoles',
+     text:'Eleições nacionais exigem combate à desinformação em massa. SP e RJ são alvos centrais. Como garantir informação confiável e educação midiática para milhões?',
+     pop:'~55 milhões no SE', urg:'Janela de eleição',
+     hint:'Audiência majoritariamente digital, mas com bolhas. Educação midiática crítica é central.',
+     ideal:{radio:[15,25], tv:[25,35], satelite:[5,10], internet:[30,45], alt:[5,15]},
+     explain:{
+       radio:'Programas de checagem ganham audiência.',
+       tv:'Debates em TV aberta seguem decisivos para indecisos.',
+       satelite:'Distribuição.',
+       internet:'Onde a batalha de fato acontece — fact-checking, perfis verificados, mídia educativa.',
+       alt:'Educação midiática nas escolas e movimentos cívicos.'
+     }}
+  ],
+
+  sul: [
+    // 1980
+    {decade:1980, tag:'IMIGRAÇÃO NO SUL', urgency:'MÉDIO',
+     title:'Descendentes preservam línguas e culturas',
+     text:'Comunidades de origem alemã, italiana, polonesa no Sul preservam línguas e tradições. Querem manter laços culturais, transmitir aos jovens, conectar com a "pátria-mãe".',
+     pop:'~3 milhões', urg:'Contínua',
+     hint:'Audiência específica, com língua diferente, em comunidades organizadas. Rádios étnicas.',
+     ideal:{radio:[35,50], tv:[15,25], satelite:[10,20], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádios comunitárias em alemão e italiano eram fortes no RS e SC.',
+       tv:'TV principalmente em português, com programas regionais.',
+       satelite:'Permitia trazer programação internacional.',
+       internet:'Não existia.',
+       alt:'Associações étnicas, festas comunitárias — cultura viva no presencial.'
+     }},
+    {decade:1980, tag:'GAÚCHOS NA FRONTEIRA', urgency:'MÉDIO',
+     title:'Comunidades fronteiriças entre Brasil-Uruguai-Argentina',
+     text:'Cidades fronteiriças têm dinâmica única: trabalho, comércio, parentes cruzando a fronteira. Comunicação envolve dois países, duas línguas.',
+     pop:'~500 mil em cidades-gêmeas', urg:'Contínua',
+     hint:'Fronteiras com radiocomunicação dupla, sinais que atravessam países. Pluralidade linguística.',
+     ideal:{radio:[40,55], tv:[20,30], satelite:[10,20], internet:[0,0], alt:[10,20]},
+     explain:{
+       radio:'Rádios dos dois lados ouviam-se mutuamente — comunicação espontânea.',
+       tv:'TV dos dois países alcançava cidades-gêmeas.',
+       satelite:'Telecomunicações internacionais passavam por satélite.',
+       internet:'Não existia.',
+       alt:'Trânsito pessoal de pessoas era cotidiano — comunicação face a face.'
+     }},
+    {decade:1980, tag:'PORTOS DO SUL', urgency:'IMPORTANTE',
+     title:'Comércio exterior exige comunicação rápida',
+     text:'Porto de Rio Grande, Itajaí, Paranaguá movem comércio internacional. Cargas chegam e saem, contratos a fechar, mercados a acompanhar. Tempo é dinheiro.',
+     pop:'Sector econômico', urg:'Diária',
+     hint:'Comércio internacional precisa de comunicação rápida e em longas distâncias.',
+     ideal:{radio:[20,30], tv:[15,25], satelite:[30,45], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádio comercial e marítimo era essencial.',
+       tv:'Programas de mercado existiam.',
+       satelite:'Telex e comunicações internacionais via satélite eram a coluna do comércio.',
+       internet:'Não existia.',
+       alt:'Telex e correios expressos seguiam importantes.'
+     }},
+    {decade:1980, tag:'AGRICULTURA FAMILIAR DO SUL', urgency:'MÉDIO',
+     title:'Pequenas propriedades buscam informação',
+     text:'Pequenos agricultores no Sul produzem leite, suínos, grãos. Querem informação sobre preços, técnicas, cooperativismo. População rural ainda alta na época.',
+     pop:'~2 milhões de agricultores', urg:'Contínua',
+     hint:'Audiência rural, alfabetizada, organizada em cooperativas. Múltiplos canais.',
+     ideal:{radio:[40,55], tv:[20,30], satelite:[5,15], internet:[0,0], alt:[15,25]},
+     explain:{
+       radio:'Rádios rurais (manhã cedo) eram acompanhadas no ordenha.',
+       tv:'Globo Rural e similares.',
+       satelite:'Distribuição de sinal.',
+       internet:'Não existia.',
+       alt:'Cooperativas com agentes e jornais setoriais eram fortíssimos.'
+     }},
+    // 1990
+    {decade:1990, tag:'MERCOSUL', urgency:'IMPORTANTE',
+     title:'Integração regional exige comunicação',
+     text:'1991: criação do Mercosul. Empresários, governos e cidadãos do Sul precisam entender, se adaptar, fazer negócios cross-border. Comunicação multinacional.',
+     pop:'~25 milhões + países vizinhos', urg:'Estratégia de anos',
+     hint:'Comunicação entre países, audiência diversa (empresas, cidadãos). Pluralidade.',
+     ideal:{radio:[20,30], tv:[30,40], satelite:[20,30], internet:[10,20], alt:[10,20]},
+     explain:{
+       radio:'Programas em espanhol/português populares na fronteira.',
+       tv:'TVs nacionais cobriram intensamente a integração.',
+       satelite:'Telecomunicações internacionais essenciais.',
+       internet:'Começava a permitir negócios cross-border.',
+       alt:'Câmaras de comércio bilaterais articulavam presencialmente.'
+     }},
+    {decade:1990, tag:'EMPRESAS.COM', urgency:'OPORTUNIDADE',
+     title:'Primeiros sites de empresas do Sul',
+     text:'Fim dos anos 90: empresas do Sul descobrem a web. Cooperativas agrícolas, indústrias, varejistas começam a ter site. Quem entra cedo, vende mais.',
+     pop:'Empresas e clientes urbanos', urg:'Vantagem competitiva',
+     hint:'Tecnologia nova, audiência urbana e empresarial. Outros canais ainda fazem o resto.',
+     ideal:{radio:[15,25], tv:[20,30], satelite:[15,25], internet:[20,35], alt:[10,20]},
+     explain:{
+       radio:'Permanece para audiência rural e popular.',
+       tv:'TV ainda é central.',
+       satelite:'Conexões internacionais e B2B.',
+       internet:'Aposta estratégica — começo do comércio eletrônico.',
+       alt:'Catálogos impressos e visitas comerciais seguiam fortes.'
+     }},
+    {decade:1990, tag:'ENCHENTES NO SUL', urgency:'URGENTE',
+     title:'Cheias atingem o Vale do Itajaí',
+     text:'Anos 90 trazem grandes enchentes em SC e RS. Cidades inteiras isoladas, Defesa Civil mobilizada. Sem celular acessível ainda.',
+     pop:'~300 mil afetados', urg:'Horas críticas',
+     hint:'Áreas urbanas e rurais, energia oscilando, atenção nacional. Múltiplos canais.',
+     ideal:{radio:[35,45], tv:[25,35], satelite:[15,25], internet:[5,15], alt:[10,15]},
+     explain:{
+       radio:'Rádios locais coordenavam evacuações.',
+       tv:'TV mobilizava ajuda nacional.',
+       satelite:'Defesa Civil usava comunicações satelitais.',
+       internet:'Incipiente.',
+       alt:'Bombeiros, voluntários, igrejas — presencial salvava vidas.'
+     }},
+    {decade:1990, tag:'OLIMPÍADAS DE ATLANTA', urgency:'MÉDIO',
+     title:'Brasil acompanha Olimpíadas',
+     text:'1996: Olimpíadas de Atlanta. Atletas brasileiros, audiência nacional, cobertura ao vivo. Como integrar Sul, com forte cultura esportiva, à transmissão?',
+     pop:'~25 milhões no Sul', urg:'Janela de semanas',
+     hint:'Audiência massiva, urbana, esportiva. Imagem ao vivo é central.',
+     ideal:{radio:[25,35], tv:[40,55], satelite:[15,25], internet:[0,10], alt:[5,15]},
+     explain:{
+       radio:'Narrações esportivas seguiam fortes.',
+       tv:'TV ao vivo era protagonista.',
+       satelite:'Transmissão internacional via satélite.',
+       internet:'Resultados online começavam — minoria.',
+       alt:'Bares e clubes recebendo torcedores em grupo.'
+     }},
+    // 2025
+    {decade:2025, tag:'ENCHENTES NO RS 2024', urgency:'URGENTE',
+     title:'Maior tragédia climática do Sul',
+     text:'Maio de 2024: enchentes históricas no RS. Cidades inteiras submersas, sinal de celular cai, energia falta. Defesa Civil precisa coordenar evacuação em massa.',
+     pop:'~2 milhões afetados', urg:'Horas — vidas em risco',
+     hint:'Cidades inteiras sem energia, torres caídas, mas pilhas e satélite ainda funcionam.',
+     ideal:{radio:[30,40], tv:[15,25], satelite:[20,35], internet:[10,20], alt:[10,20]},
+     explain:{
+       radio:'Rádio AM/FM com pilha — funcionou quando nada mais funcionou em maio/2024.',
+       tv:'Para quem ainda tinha energia, informava rotas.',
+       satelite:'Conexões satelitais (Starlink doado) reconectaram cidades.',
+       internet:'Funcionou em ilhas — quem tinha dados ajudava quem não tinha.',
+       alt:'Voluntários, barcos, helicópteros — salvaram milhares.'
+     }},
+    {decade:2025, tag:'INDÚSTRIA 4.0', urgency:'IMPORTANTE',
+     title:'Polos industriais migram para automação',
+     text:'Indústrias de SC (têxtil, alimentos) e RS (calçados) precisam se digitalizar. Operários precisam de novas habilidades, empresas precisam de internet rápida.',
+     pop:'~1 milhão de trabalhadores', urg:'Transição de anos',
+     hint:'Audiência trabalhadora, em transição. Misturar comunicação tradicional e digital.',
+     ideal:{radio:[15,25], tv:[15,25], satelite:[5,15], internet:[30,45], alt:[15,25]},
+     explain:{
+       radio:'Programas educativos mantêm relevância para operários.',
+       tv:'Documentários e jornalismo cobrem a transformação.',
+       satelite:'Distribuição.',
+       internet:'Onde acontece o aprendizado de novas habilidades.',
+       alt:'Cursos presenciais (SENAI, sindicatos) seguem fortes.'
+     }},
+    {decade:2025, tag:'FRONTEIRA E NARCOTRÁFICO', urgency:'URGENTE',
+     title:'Polícias coordenam combate ao crime',
+     text:'Fronteira do Sul com Paraguai e Argentina exige coordenação policial. Comunicações entre forças brasileiras, alertas a comunidades, contrainformação.',
+     pop:'Forças de segurança e populações de fronteira', urg:'Contínua',
+     hint:'Comunicação técnica, segura, em áreas com infraestrutura mista.',
+     ideal:{radio:[35,45], tv:[10,20], satelite:[20,30], internet:[15,25], alt:[10,15]},
+     explain:{
+       radio:'Comunicação policial criptografada via rádio.',
+       tv:'Cobertura de operações para informar população.',
+       satelite:'Comunicações seguras em áreas remotas.',
+       internet:'Cruzamento de dados em tempo real.',
+       alt:'Trabalho de inteligência presencial.'
+     }},
+    {decade:2025, tag:'AGRO E CLIMA', urgency:'IMPORTANTE',
+     title:'Produtores enfrentam eventos climáticos extremos',
+     text:'Estiagens, granizo, enchentes alternados castigam agricultura do Sul. Produtores precisam previsão precisa, alertas, informação técnica.',
+     pop:'~500 mil produtores', urg:'Diária e sazonal',
+     hint:'Audiência rural, tecnologicamente desigual. Múltiplos canais com redundância.',
+     ideal:{radio:[30,40], tv:[15,25], satelite:[15,25], internet:[20,30], alt:[10,15]},
+     explain:{
+       radio:'Boletins meteorológicos no rádio são tradição rural.',
+       tv:'Programas rurais com previsão.',
+       satelite:'Imagens de satélite alimentam previsões precisas.',
+       internet:'Apps de meteorologia e mercado no celular do produtor.',
+       alt:'Cooperativas e Emater seguem com extensão rural.'
+     }}
+  ]
+};
+
+/* ---------- ESTADO ---------- */
+let state = {
+  team:'',
+  round:0,
+  selectedRegion:null,
+  allocation:{radio:0, tv:0, satelite:0, internet:0, alt:0},
+  rounds:[],
+  visitedRegions:[],
+  totalScore:0,
+  currentScenario:null
+};
+let rankingSession = [];
+const TOTAL_BUDGET = 100;
+
+/* ---------- SCREEN HELPERS ---------- */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function showModal(title,text){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalText').textContent=text;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+
+/* ---------- TUTORIAL ---------- */
+let tutFromGame = false;
+function openTutorial(fromGame=false){
+  tutFromGame = fromGame;
+  tutStep(1);
+  showScreen('screen-tutorial');
+}
+function closeTutorial(){
+  if(tutFromGame){
+    showScreen('screen-game');
+  } else {
+    showScreen('screen-intro');
+  }
+}
+function tutStep(n){
+  document.querySelectorAll('.tut-step').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`.tut-step[data-step="${n}"]`).classList.add('active');
+  document.querySelectorAll('.tut-progress span').forEach(s=>{
+    const step = parseInt(s.dataset.step,10);
+    s.classList.remove('active','done');
+    if(step < n) s.classList.add('done');
+    else if(step === n) s.classList.add('active');
+  });
+}
+function finishTutorial(){
+  if(tutFromGame){
+    showScreen('screen-game');
+  } else {
+    showScreen('screen-team');
+    setTimeout(()=>document.getElementById('teamName').focus(), 300);
+  }
+}
+function quickStart(){
+  showScreen('screen-team');
+  setTimeout(()=>document.getElementById('teamName').focus(), 300);
+}
+
+/* ---------- INÍCIO ---------- */
+function startGame(){
+  const name = document.getElementById('teamName').value.trim();
+  if(!name){
+    showModal('Falta o nome','Digitem o nome da equipe antes de começar.');
+    return;
+  }
+  state = {
+    team:name, round:0, selectedRegion:null,
+    allocation:{radio:0, tv:0, satelite:0, internet:0, alt:0},
+    rounds:[], visitedRegions:[], totalScore:0, currentScenario:null
+  };
+  document.getElementById('hud').style.display='flex';
+  document.getElementById('hudTeam').textContent=name;
+  document.getElementById('hudScore').textContent='0';
+  document.getElementById('hudRound').textContent='1/3';
+  setupRound(0);
+  showScreen('screen-game');
+}
+
+/* ---------- SETUP DE RODADA ---------- */
+function setupRound(idx){
+  state.round = idx;
+  state.selectedRegion = null;
+  state.allocation = {radio:0, tv:0, satelite:0, internet:0, alt:0};
+  state.currentScenario = null;
+
+  const decade = DECADES[idx];
+  document.getElementById('decadeTitle').innerHTML = `${decade.name}<small>${decade.subtitle}</small>`;
+  document.getElementById('crisisNum').textContent = idx+1;
+  document.getElementById('hudRound').textContent = `${idx+1}/3`;
+
+  // Painel pedagógico
+  document.getElementById('pedPanelText').textContent = decade.context;
+  const tipsList = document.getElementById('pedPanelTips');
+  tipsList.innerHTML = decade.tips.map(t=>`<li>${t}</li>`).join('');
+
+  // Reset cenário
+  document.getElementById('scenarioTag').textContent = 'AGUARDANDO';
+  document.getElementById('scenarioTitle').textContent = 'Selecione uma região no mapa';
+  document.getElementById('scenarioText').textContent = 'Clique em uma região colorida acima para receber o cenário desta rodada. Cada região tem 5 cenários possíveis — vocês podem jogar várias vezes e encontrar situações diferentes.';
+  document.getElementById('scenarioUrgency').textContent = '?';
+  document.getElementById('scenarioMeta').style.display = 'none';
+  document.getElementById('scenarioHint').style.display = 'none';
+
+  // Regiões
+  document.querySelectorAll('.region').forEach(r=>{
+    r.classList.remove('active','completed');
+    if(state.visitedRegions.includes(r.dataset.region)){
+      r.classList.add('completed');
+      r.style.pointerEvents = 'none';
+    } else {
+      r.style.pointerEvents = 'auto';
+    }
+  });
+
+  renderNetworks(decade.year);
+  updateBudget();
+  document.getElementById('confirmBtn').disabled = true;
+}
+
+function renderNetworks(year){
+  const container = document.getElementById('networks');
+  container.innerHTML = '';
+  Object.entries(NETWORKS).forEach(([key,net])=>{
+    const locked = year < net.lockedUntil;
+    const div = document.createElement('div');
+    div.className = 'network' + (locked?' locked':'');
+    div.innerHTML = `
+      <div class="network-head">
+        <div class="network-info">
+          <div class="network-icon">${net.icon}</div>
+          <div>
+            <div class="network-name">${net.name}</div>
+            <div class="network-cost">Custo ${net.cost}× · alocação ${'★'.repeat(net.cost)}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="network-value" id="val-${key}">0</div>
+          <button class="network-help-btn" onclick="toggleTooltip('${key}')" title="Ver vantagens/limitações">?</button>
+        </div>
+      </div>
+      <div class="slider-row">
+        <input type="range" min="0" max="100" value="0" step="5" data-net="${key}" ${locked?'disabled':''}>
+      </div>
+      <div class="network-tooltip" id="tt-${key}">
+        <div class="ttsec good">
+          <strong>✓ VANTAGENS</strong>
+          <span>${net.pros.join(' · ')}</span>
+        </div>
+        <div class="ttsec bad">
+          <strong>✗ LIMITAÇÕES</strong>
+          <span>${net.cons.join(' · ')}</span>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+  container.querySelectorAll('input[type="range"]').forEach(s=>{
+    s.addEventListener('input', e=>{
+      const k = e.target.dataset.net;
+      state.allocation[k] = parseInt(e.target.value,10);
+      document.getElementById('val-'+k).textContent = e.target.value;
+      updateBudget();
+    });
+  });
+}
+
+function toggleTooltip(key){
+  document.getElementById('tt-'+key).classList.toggle('open');
+}
+
+/* ---------- ORÇAMENTO ---------- */
+function updateBudget(){
+  let used = 0;
+  Object.entries(state.allocation).forEach(([k,v])=>{
+    used += v * NETWORKS[k].cost;
+  });
+  document.getElementById('budgetTotal').textContent = TOTAL_BUDGET;
+  document.getElementById('budgetUsed').textContent = used;
+  const remaining = TOTAL_BUDGET - used;
+  const remEl = document.getElementById('budgetRemaining');
+  remEl.textContent = (remaining>=0?remaining+' disponíveis':Math.abs(remaining)+' pts ESTOURADOS!');
+  remEl.classList.toggle('danger', remaining<0);
+
+  const pct = Math.min(100, (used/TOTAL_BUDGET)*100);
+  const fill = document.getElementById('budgetFill');
+  fill.style.width = pct+'%';
+  fill.classList.toggle('danger', used>TOTAL_BUDGET);
+
+  const totalAlloc = Object.values(state.allocation).reduce((a,b)=>a+b,0);
+  const canConfirm = state.selectedRegion && totalAlloc > 0 && used <= TOTAL_BUDGET;
+  document.getElementById('confirmBtn').disabled = !canConfirm;
+}
+
+/* ---------- MAPA: CLIQUE ---------- */
+document.querySelectorAll('.region').forEach(r=>{
+  r.addEventListener('click', ()=>{
+    if(state.visitedRegions.includes(r.dataset.region)) return;
+    document.querySelectorAll('.region').forEach(x=>x.classList.remove('active'));
+    r.classList.add('active');
+    state.selectedRegion = r.dataset.region;
+    loadScenario(r.dataset.region);
+    updateBudget();
+  });
+});
+
+function loadScenario(regionKey){
+  const decade = DECADES[state.round];
+  // Filtra cenários da região por década
+  const pool = SCENARIOS[regionKey].filter(s=>s.decade===decade.year);
+  const scenario = pool[Math.floor(Math.random()*pool.length)];
+  state.currentScenario = {...scenario, region:regionKey};
+
+  const regionName = document.querySelector(`.region[data-region="${regionKey}"]`)
+    .parentElement.querySelector(`text.region-label`).textContent ||
+    {norte:'NORTE',nordeste:'NORDESTE','centro-oeste':'CENTRO-OESTE',sudeste:'SUDESTE',sul:'SUL'}[regionKey];
+
+  const regionMap = {norte:'NORTE',nordeste:'NORDESTE','centro-oeste':'CENTRO-OESTE',sudeste:'SUDESTE',sul:'SUL'};
+  document.getElementById('scenarioTag').textContent = `${scenario.tag} · ${regionMap[regionKey]}`;
+  document.getElementById('scenarioTitle').textContent = scenario.title;
+  document.getElementById('scenarioText').textContent = scenario.text;
+  document.getElementById('scenarioUrgency').textContent =
+    scenario.urgency==='URGENTE'?'!!!':scenario.urgency==='IMPORTANTE'?'!!':scenario.urgency==='OPORTUNIDADE'?'★':'!';
+  document.getElementById('scenarioMeta').style.display = 'flex';
+  document.getElementById('metaPop').textContent = scenario.pop;
+  document.getElementById('metaGeo').textContent = scenario.urgency;
+  document.getElementById('metaUrg').textContent = scenario.urg;
+  document.getElementById('scenarioHint').style.display = 'block';
+  document.getElementById('hintText').textContent = scenario.hint;
+}
+
+/* ---------- CONFIRMAR / CALCULAR ---------- */
+function confirmRound(){
+  const sc = state.currentScenario;
+  if(!sc) return;
+  const decade = DECADES[state.round];
+
+  // Calcular scores comparando com ideal
+  const ideal = sc.ideal;
+  const userAlloc = state.allocation;
+
+  // 1. COBERTURA: quão próximo do ideal (somando deficits e excessos)
+  let coverageScore = 0;
+  let maxCoverageScore = 0;
+  Object.keys(NETWORKS).forEach(k=>{
+    const u = userAlloc[k] || 0;
+    const [lo, hi] = ideal[k];
+    const midIdeal = (lo+hi)/2;
+    maxCoverageScore += midIdeal;
+    if(u >= lo && u <= hi){
+      // Dentro da faixa = pontuação máxima para esta rede
+      coverageScore += midIdeal;
+    } else if(u < lo){
+      // Abaixo = perdeu cobertura proporcional ao quanto faltou
+      coverageScore += Math.max(0, u * (midIdeal/Math.max(1,midIdeal)));
+    } else {
+      // Acima = manteve cobertura ideal, mas o excesso é desperdício (afeta eficiência)
+      coverageScore += midIdeal;
+    }
+  });
+  const covPct = Math.round((coverageScore/Math.max(1,maxCoverageScore))*100);
+
+  // 2. EFICIÊNCIA: cobertura entregue / orçamento gasto
+  let usedBudget = 0;
+  Object.entries(userAlloc).forEach(([k,v])=>{
+    usedBudget += v * NETWORKS[k].cost;
+  });
+  // Eficiência ideal: gastar perto do ideal de orçamento (calculado a partir das faixas ideais)
+  let idealBudget = 0;
+  Object.entries(ideal).forEach(([k,[lo,hi]])=>{
+    idealBudget += ((lo+hi)/2) * NETWORKS[k].cost;
+  });
+  // Se gastou perto do ideal = 100%; se gastou muito mais = penaliza
+  let effPct;
+  if(usedBudget === 0){
+    effPct = 0;
+  } else if(usedBudget <= idealBudget){
+    // Gastou dentro do esperado — eficiência cresce com cobertura
+    effPct = Math.min(100, Math.round(covPct * (idealBudget/Math.max(1,usedBudget)) * 0.85));
+    if(effPct > 100) effPct = 100;
+  } else {
+    // Gastou mais que o necessário — penaliza
+    effPct = Math.max(0, Math.round(covPct * (idealBudget/usedBudget)));
+  }
+
+  // 3. EQUIDADE: investiu nas redes que SÃO MAIS importantes para a equidade neste cenário?
+  // Se o ideal investe muito em rádio/satélite/alt (redes de inclusão), e o usuário também, ganha.
+  // Se o ideal demanda essas e o usuário foge — perde.
+  const equityNets = ['radio','satelite','alt'];
+  let equityIdeal = 0, equityUser = 0;
+  equityNets.forEach(k=>{
+    const [lo,hi] = ideal[k];
+    equityIdeal += (lo+hi)/2;
+    equityUser += Math.min(userAlloc[k] || 0, hi); // não conta excesso aqui
+  });
+  let equPct;
+  if(equityIdeal === 0){
+    // Cenário não exige equidade fortemente — dá nota neutra alta
+    equPct = 75;
+  } else {
+    equPct = Math.min(100, Math.round((equityUser/equityIdeal)*100));
+  }
+
+  const roundScore = covPct + effPct + equPct;
+  state.totalScore += roundScore;
+
+  // Construir comparativo rede por rede
+  const compareList = document.getElementById('compareList');
+  compareList.innerHTML = '';
+  Object.entries(NETWORKS).forEach(([k,net])=>{
+    const u = userAlloc[k] || 0;
+    const [lo, hi] = ideal[k];
+    const midIdeal = (lo+hi)/2;
+    const idealLabel = lo===hi?lo:`${lo}-${hi}`;
+
+    let verdict, verdictClass;
+    if(lo === 0 && hi === 0 && u === 0){
+      verdict = 'OK'; verdictClass = 'ok';
+    } else if(u >= lo && u <= hi){
+      verdict = '✓ IDEAL'; verdictClass = 'ok';
+    } else if(u < lo && lo > 0){
+      verdict = u===0 ? '✗ FALTOU' : '⚠ POUCO';
+      verdictClass = u===0 ? 'missing' : 'under';
+    } else if(u > hi){
+      verdict = '⚠ EXCESSO'; verdictClass = 'over';
+    } else {
+      verdict = 'OK'; verdictClass = 'ok';
+    }
+
+    // Larguras das barras (max 100% = 100 pts alocados)
+    const userW = Math.min(100, u);
+    const idealW = Math.min(100, midIdeal);
+
+    const explainText = sc.explain[k] || '';
+
+    compareList.innerHTML += `
+      <div class="compare-row">
+        <div class="compare-row-head">
+          <div class="net-label"><span class="ic">${net.icon}</span> ${net.name}</div>
+          <span class="verdict-tag ${verdictClass}">${verdict}</span>
+        </div>
+        <div class="compare-bars-wrap">
+          <div class="compare-bars">
+            <div class="compare-bar user" style="width:${userW}%"><span class="lbl">VOCÊ</span>${u}</div>
+            <div class="compare-bar ideal" style="width:${idealW}%"><span class="lbl">IDEAL</span>${idealLabel}</div>
+          </div>
+          <div class="compare-explain">
+            <strong>Por quê:</strong> ${explainText}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Salvar rodada
+  state.rounds.push({
+    region: state.selectedRegion,
+    regionName: {norte:'NORTE',nordeste:'NORDESTE','centro-oeste':'CENTRO-OESTE',sudeste:'SUDESTE',sul:'SUL'}[state.selectedRegion],
+    decade: decade.name,
+    coverage: covPct,
+    efficiency: effPct,
+    equity: equPct,
+    score: roundScore,
+    scenarioTitle: sc.title
+  });
+  state.visitedRegions.push(state.selectedRegion);
+
+  // HUD
+  document.getElementById('hudScore').textContent = state.totalScore;
+
+  // Render tela resultado
+  document.getElementById('resultRound').textContent = state.round+1;
+  document.getElementById('resultDecade').textContent = decade.name;
+  document.getElementById('resultRegion').textContent = {norte:'NORTE',nordeste:'NORDESTE','centro-oeste':'CENTRO-OESTE',sudeste:'SUDESTE',sul:'SUL'}[state.selectedRegion];
+  document.getElementById('resultScenarioTitle').textContent = sc.title;
+  document.getElementById('rCov').textContent = covPct;
+  document.getElementById('rEff').textContent = effPct;
+  document.getElementById('rEqu').textContent = equPct;
+  setTimeout(()=>{
+    document.getElementById('rCovBar').style.width = covPct+'%';
+    document.getElementById('rEffBar').style.width = effPct+'%';
+    document.getElementById('rEquBar').style.width = equPct+'%';
+  }, 100);
+
+  // Narrativa do resultado
+  document.getElementById('narrative').innerHTML = buildNarrative(covPct, effPct, equPct);
+
+  // Explicação pedagógica geral
+  document.getElementById('pedagogicalExplanation').innerHTML = buildPedagogical(sc, decade, userAlloc, covPct, effPct, equPct);
+
+  document.getElementById('nextBtn').textContent =
+    state.round < 2 ? 'PRÓXIMA DÉCADA →' : 'VER REFLEXÃO FINAL →';
+
+  showScreen('screen-result');
+}
+
+function buildNarrative(cov, eff, equ){
+  let msg = '';
+  if(cov>=80 && eff>=70 && equ>=80){
+    msg = `<strong>🌟 Estratégia exemplar!</strong> Vocês equilibraram cobertura, eficiência e equidade. É exatamente assim que política pública de comunicação deveria funcionar no Brasil real.`;
+  } else if(cov>=70 && equ>=70){
+    msg = `<strong>👍 Boa estratégia geral.</strong> Cobriram bem e respeitaram a equidade. ${eff<60?'Mas gastaram um pouco mais do que o necessário.':''}`;
+  } else if(cov>=60 && equ<50){
+    msg = `<strong>⚠️ Atenção:</strong> alta cobertura, mas baixa equidade. Vocês conectaram muita gente, mas <em>quem ficou de fora</em>? No Brasil real, é exatamente assim que a desigualdade se reproduz — atende-se quem é fácil, ignoram-se as bordas.`;
+  } else if(equ>=70 && cov<50){
+    msg = `<strong>⚖️ Estratégia inclusiva, mas tímida.</strong> Vocês pensaram nos mais vulneráveis, mas a cobertura geral ficou baixa. Equidade e alcance precisam andar juntos.`;
+  } else if(eff<40){
+    msg = `<strong>💸 Orçamento desperdiçado.</strong> Investimentos caros em redes pouco eficazes para este cenário. Releiam a explicação rede a rede para entender onde a estratégia falhou.`;
+  } else {
+    msg = `<strong>🔄 Estratégia parcial.</strong> Há espaço para melhorar. Comparem suas barras com as ideais e discutam: o que aprenderam para a próxima rodada?`;
+  }
+  return msg;
+}
+
+function buildPedagogical(sc, decade, userAlloc, cov, eff, equ){
+  let html = `<p style="margin-bottom:14px"><strong style="color:var(--yellow);font-family:'Bebas Neue';letter-spacing:1.5px">CONTEXTO HISTÓRICO:</strong> ${decade.context}</p>`;
+
+  // Identificar maiores erros (rede com maior diferença para ideal)
+  const errors = [];
+  Object.keys(NETWORKS).forEach(k=>{
+    const u = userAlloc[k] || 0;
+    const [lo, hi] = sc.ideal[k];
+    const mid = (lo+hi)/2;
+    const diff = u - mid;
+    if(Math.abs(diff) > 10){
+      errors.push({k, u, mid, diff, lo, hi, name: NETWORKS[k].name});
+    }
+  });
+
+  if(errors.length > 0){
+    errors.sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff));
+    html += `<p style="margin-bottom:10px"><strong style="color:var(--blue-soft)">O QUE PODERIA TER SIDO DIFERENTE:</strong></p><ul style="list-style:none;padding-left:0;margin-bottom:14px">`;
+    errors.slice(0,3).forEach(e=>{
+      const dir = e.diff > 0 ? 'apostaram demais em' : 'deixaram de investir o suficiente em';
+      const tip = e.diff > 0 ?
+        `Esse excesso vira desperdício — orçamento que poderia cobrir outras necessidades.` :
+        `Essa lacuna deixou populações específicas sem atendimento.`;
+      html += `<li style="padding:8px 0 8px 24px;position:relative;font-size:14px;line-height:1.55"><span style="position:absolute;left:0;color:var(--yellow)">→</span> Vocês <strong>${dir} ${e.name}</strong> (${e.u}, ideal ${e.lo}–${e.hi}). ${tip}</li>`;
+    });
+    html += '</ul>';
+  } else {
+    html += `<p style="margin-bottom:14px;color:var(--green-soft)"><strong>✓ Estratégia bem dimensionada:</strong> suas escolhas ficaram dentro ou perto das faixas ideais para todas as redes.</p>`;
+  }
+
+  // Mensagem final conectando ao Brasil real
+  const finalLessons = {
+    1980:'Nos anos 80, sem internet, o Brasil dependia totalmente de rádio, TV e satélite. Áreas remotas só eram atendidas por satélite (caro) ou rádio (acessível). Hoje muitos lugares ainda dependem dessas tecnologias antigas — porque a "modernização" não chegou em todo lugar.',
+    1990:'A internet chegou em 1990, mas só atingiu camadas urbanas com poder aquisitivo. Quem ficou de fora? Pobres, rurais, idosos. O mesmo padrão de exclusão se repetiu — e ainda se repete.',
+    2025:'Hoje, 84% dos brasileiros têm internet — mas 36 milhões estão de fora, quase todos em áreas pobres, rurais ou periféricas. As tecnologias mudaram, a desigualdade permanece.'
+  };
+  html += `<p style="padding:14px 16px;background:rgba(45,156,219,0.08);border-radius:10px;border-left:3px solid var(--blue);font-size:13.5px;line-height:1.6;margin-top:8px"><strong style="color:var(--blue-soft);font-family:'Bebas Neue';letter-spacing:1.5px;display:block;margin-bottom:6px">CONECTANDO COM O BRASIL REAL</strong>${finalLessons[decade.year]}</p>`;
+
+  return html;
+}
+
+/* ---------- PRÓXIMA ---------- */
+function nextRound(){
+  if(state.round < 2){
+    setupRound(state.round + 1);
+    showScreen('screen-game');
+  } else {
+    showFinal();
+  }
+}
+
+/* ---------- TELA FINAL ---------- */
+function showFinal(){
+  const avgCov = Math.round(state.rounds.reduce((s,r)=>s+r.coverage,0)/3);
+  const avgEff = Math.round(state.rounds.reduce((s,r)=>s+r.efficiency,0)/3);
+  const avgEqu = Math.round(state.rounds.reduce((s,r)=>s+r.equity,0)/3);
+
+  document.getElementById('finalScore').textContent = state.totalScore + ' PTS';
+  document.getElementById('avgCov').textContent = avgCov + '% — ' +
+    (avgCov>=70?'Boa parte do Brasil ficou conectada.':avgCov>=40?'Cobertura desigual, com lacunas.':'Muita gente ficou de fora.');
+  document.getElementById('avgEff').textContent = avgEff + '% — ' +
+    (avgEff>=60?'Orçamento bem aproveitado.':avgEff>=35?'Aproveitamento parcial dos recursos.':'Muito desperdício de orçamento.');
+  document.getElementById('avgEqu').textContent = avgEqu + '% — ' +
+    (avgEqu>=70?'Estratégia inclusiva.':avgEqu>=45?'Excluiu populações vulneráveis.':'Reforçou desigualdades existentes.');
+
+  let verdict = '';
+  if(state.totalScore >= 750) verdict = '"Brasil conectado e justo. Missão exemplar!"';
+  else if(state.totalScore >= 600) verdict = '"Brasil em rede, com alguns vazios."';
+  else if(state.totalScore >= 450) verdict = '"Cobertura parcial. Há lições importantes aqui."';
+  else if(state.totalScore >= 300) verdict = '"Brasil ainda fragmentado. Reflitamos juntos."';
+  else verdict = '"O Brasil real é mais desigual do que aparenta. Vocês descobriram isso na prática."';
+  document.getElementById('finalVerdict').textContent = verdict;
+
+  let reflectText = '';
+  if(avgEqu < 50){
+    reflectText = `Sua equipe priorizou cobertura ampla, mas deixou populações vulneráveis de lado. No Brasil real, isso é o que acontece quando políticas de comunicação ignoram áreas rurais, indígenas, periféricas. A desigualdade não é "natural" — ela vem de escolhas.`;
+  } else if(avgEff < 40){
+    reflectText = `Sua equipe se preocupou com equidade, mas gastou demais. Investimento público em comunicação precisa de planejamento: cada real importa quando se atende um país continental como o Brasil.`;
+  } else if(avgCov < 50){
+    reflectText = `Faltou ousadia: cobertura baixa significa milhões sem informação. Em emergências, isso custa vidas. Educação midiática começa por garantir acesso.`;
+  } else {
+    reflectText = `Sua equipe entendeu que comunicação não é só infraestrutura: é direito. Cobertura, eficiência e equidade andam juntas — quando separadas, viram desigualdade. Vocês jogaram pensando como o Brasil deveria pensar.`;
+  }
+  document.getElementById('reflect1').textContent = reflectText;
+
+  rankingSession.push({
+    team: state.team,
+    score: state.totalScore,
+    cov: avgCov, eff: avgEff, equ: avgEqu
+  });
+  renderRanking();
+
+  showScreen('screen-final');
+  document.getElementById('hud').style.display='none';
+}
+
+function renderRanking(){
+  const list = document.getElementById('rankingList');
+  const sorted = [...rankingSession].sort((a,b)=>b.score-a.score);
+  list.innerHTML = sorted.map((t,i)=>`
+    <div class="ranking-row ${i===0?'gold':''}">
+      <div class="pos">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</div>
+      <div class="name">${escapeHtml(t.team)}</div>
+      <div class="stat">${t.cov}%<small>COB</small></div>
+      <div class="stat">${t.equ}%<small>EQU</small></div>
+      <div class="stat" style="color:var(--yellow)">${t.score}<small>TOTAL</small></div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function newTeam(){
+  document.getElementById('teamName').value = '';
+  showScreen('screen-team');
+  document.getElementById('hud').style.display='none';
+  setTimeout(()=>document.getElementById('teamName').focus(), 300);
+}
+
+function resetAll(){
+  if(confirm('Tem certeza? Isso apaga o ranking desta sessão.')){
+    rankingSession = [];
+    renderRanking();
+  }
+}
+
+</script>
+</body>
+</html>
