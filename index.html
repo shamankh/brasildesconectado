@@ -1848,6 +1848,9 @@ function startGame(){
   document.getElementById('hudTeam').textContent=name;
   document.getElementById('hudScore').textContent='0';
   document.getElementById('hudRound').textContent='1/3';
+  // ===== FARME =====
+  if(window.enviarScoreFarme) window.enviarScoreFarme(0);
+  // ===== FIM FARME =====
   setupRound(0);
   showScreen('screen-game');
 }
@@ -2078,6 +2081,9 @@ function confirmRound(){
 
   const roundScore = covPct + effPct + equPct;
   state.totalScore += roundScore;
+  // ===== FARME =====
+  if(window.enviarScoreFarme) window.enviarScoreFarme(state.totalScore, {corrects: state.rounds.length + 1, totals: 3});
+  // ===== FIM FARME =====
 
   // Construir comparativo rede por rede
   const compareList = document.getElementById('compareList');
@@ -2281,6 +2287,9 @@ function showFinal(){
 
   showScreen('screen-final');
   document.getElementById('hud').style.display='none';
+  // ===== FARME =====
+  if(window.enviarScoreFarme) window.enviarScoreFarme(state.totalScore, {corrects: 3, totals: 3});
+  // ===== FIM FARME =====
 }
 
 function renderRanking(){
@@ -2314,6 +2323,33 @@ function resetAll(){
     renderRanking();
   }
 }
+
+/* ===== KIT FARME AURA — Integração com iframe ===== */
+(function(){
+  const dentroDoFarme = window.parent && window.parent !== window;
+
+  // Chame esta função sempre que o score do aluno mudar
+  window.enviarScoreFarme = function(pontos, extra){
+    extra = extra || {};
+    const payload = {
+      tipo: 'FARME_ATIVIDADE_SCORE',
+      pontos: Math.max(0, Math.round(pontos || 0)),
+      corrects: extra.corrects || null,
+      totals: extra.totals || null,
+      atividade: document.title || 'Atividade',
+      timestamp: Date.now()
+    };
+    if(dentroDoFarme){
+      window.parent.postMessage(payload, '*');
+    }
+  };
+
+  // Avisa o FARME que o jogo carregou
+  if(dentroDoFarme){
+    window.parent.postMessage({ tipo: 'FARME_ATIVIDADE_PRONTA', atividade: document.title }, '*');
+  }
+})();
+/* ===== FIM DO KIT FARME ===== */
 
 </script>
 </body>
